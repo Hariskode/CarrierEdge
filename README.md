@@ -111,3 +111,39 @@ Your data is yours. Always.
 ---
 
 **Built with respect for the people who keep this country moving.**
+## Growth dashboard
+
+Owner-only dashboard at **carrieredge.io/admin** (subscriber management moved to `/admin/users`).
+Counts only: no names, emails, IPs or form values are stored. Your own visits (owner session) are not counted.
+
+| Piece | Where |
+|---|---|
+| Counter script | `t.js`, loaded on home, pricing, factoring and the member app; posts to `/api/t` |
+| Daily totals | D1 database `carrieredge-stats` (binding `STATS`), table `counts` (`migrations/`) |
+| Dashboard page | `admin.html`, served only through `/admin` after the owner check |
+| Owner JSON | `/api/admin/stats?range=today\|7d\|30d\|year` (owner session) |
+| Machine JSON | `/api/stats-feed?range=…` with `Authorization: Bearer $STATS_KEY` (Studio Telegram job, Tape desk) |
+
+Days are America/Phoenix. "Visits" = arrivals, counted once per browser tab session.
+
+### Connect LemonSqueezy (trials, paid, cancellations, MRR)
+1. LemonSqueezy → Settings → API → create a key.
+2. `npx wrangler secret put LEMONSQUEEZY_API_KEY` (paste when asked). Numbers refresh every 10 minutes.
+
+Separate, older feature: the auto-signup webhook needs `LEMONSQUEEZY_WEBHOOK_SECRET` (not set as of 2026-12-27,
+so every webhook is rejected). LemonSqueezy → Settings → Webhooks → URL `https://carrieredge.io/api/webhooks/lemonsqueezy`,
+choose a signing secret, tick the subscription and license events, then `npx wrangler secret put LEMONSQUEEZY_WEBHOOK_SECRET`.
+
+### Connect Google Search Console (searches that showed carrieredge.io)
+1. search.google.com/search-console → add a **Domain** property `carrieredge.io` and verify it with the DNS TXT record
+   (add it in Cloudflare DNS).
+2. console.cloud.google.com → new project → enable **Google Search Console API** → IAM → Service accounts → create one
+   → Keys → Add key → JSON (downloads a file).
+3. Search Console → Settings → Users and permissions → Add user → the service account's email, permission **Restricted**.
+4. `npx wrangler secret put GSC_SA_KEY < ~/Downloads/<the-key>.json`, then delete the downloaded file.
+   For a URL-prefix property instead of a Domain property, also set a var `GSC_SITE = "https://carrieredge.io/"`.
+
+### Studio jobs (`~/ce-stats` on the Studio)
+`ce_stats.py daily` sends yesterday's numbers to Telegram at 6:30 AM Phoenix (`com.tkg.ce-stats-daily`);
+`ce_stats.py watch` sends trial / paid / cancelled alerts every 15 min (`com.tkg.ce-stats-watch`).
+`~/ce-stats/.env` (chmod 600) holds `STATS_KEY` and the Telegram bot token + chat id.

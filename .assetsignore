@@ -18,3 +18,5 @@ worker.js
 wrangler.toml
 README.md
 .wranglerignore
+migrations/**
+admin.html.bak

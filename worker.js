@@ -1,14 +1,21 @@
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url  = new URL(request.url);
     const path = url.pathname;
+
+    // ── First-party counter + growth stats (see "Growth stats" below) ──
+    if (path === '/api/t' && request.method === 'POST') return handleTrack(request, env, ctx);
+    if (path === '/api/stats-feed')       return handleStatsFeed(request, env);
+    if (path === '/api/admin/stats')      return handleAdminStats(request, env);
+    if (path === '/admin.html')           return Response.redirect(`${url.origin}/admin`, 302);
 
     // ── Auth routes (always public) ──────────────────────────────
     if (path === '/login')                return handleLoginPage(request, env);
     if (path === '/api/auth/login')       return handleAuthLogin(request, env);
     if (path === '/api/auth/logout')      return handleAuthLogout(request);
     if (path === '/api/auth/check')       return handleAuthCheck(request, env);
-    if (path === '/admin')                return handleAdminPage(request, env);
+    if (path === '/admin')                return handleGrowthPage(request, env);
+    if (path === '/admin/users')          return handleAdminPage(request, env);
     if (path === '/api/admin/users' && request.method === 'GET')    return handleAdminListUsers(request, env);
     if (path === '/api/admin/users' && request.method === 'POST')   return handleAdminCreateUser(request, env);
     if (path === '/api/admin/users' && request.method === 'DELETE') return handleAdminDeleteUser(request, env);
@@ -59,6 +66,10 @@ export default {
     }
 
     // ── Standard routes ──────────────────────────────────────────
+    if (path === '/api/fmcsa' || path === '/api/credit') {
+      const s = await getSession(request, env);
+      if (s && s.role !== 'owner' && env.STATS) ctx.waitUntil(bumpCounts(env, [['tool', path === '/api/fmcsa' ? 'fmcsa' : 'credit']]).catch(() => {}));
+    }
     if (path === '/api/fmcsa')  return handleFMCSA(url, env);
     if (path === '/api/credit') return handleCredit(url, env);
     if (path === '/api/news')   return handleNews(request);
@@ -1023,4 +1034,334 @@ async function callCarrier411(mcNumber, env) {
     watchlisted:     data?.watchlisted     || false,
     alerts:          data?.alerts          || [],
   };
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// Growth stats — owner dashboard at /admin
+//   D1 binding STATS holds daily totals only: (day, metric, dim) → n. No people.
+//   Secrets (wrangler secret put, never commit values):
+//     STATS_KEY              — bearer key for /api/stats-feed (Studio: Telegram + Tape)
+//     LEMONSQUEEZY_API_KEY   — read-only use: subscriptions, variants, invoices
+//     GSC_SA_KEY             — Google service-account JSON with Search Console read access
+//   Var GSC_SITE (optional)  — Search Console property, default sc-domain:carrieredge.io
+// ══════════════════════════════════════════════════════════════════════════════
+const TZ_OFFSET_MS = 7 * 3600e3; // America/Phoenix, UTC-7 all year
+const dayKey = (ms) => new Date(ms - TZ_OFFSET_MS).toISOString().slice(0, 10);
+const dayStartMs = (key) => Date.parse(key + 'T00:00:00Z') + TZ_OFFSET_MS;
+
+const TRACK_EVENTS = new Set(['calc_allin', 'calc_sif', 'calc_ni', 'factor_search', 'checkout_click',
+  'session_calc', 'session_pricing', 'session_checkout', 'app_page']);
+
+function normPath(p) {
+  p = String(p || '/').split('?')[0].toLowerCase();
+  if (p === '/' || p === '/index.html') return '/';
+  if (p === '/pricing' || p === '/pricing.html') return '/pricing';
+  if (p === '/factoring' || p === '/factoring-index.html') return '/factoring';
+  if (p === '/app' || p === '/app.html') return '/app';
+  if (['/login', '/activate', '/set-password'].includes(p)) return p;
+  if (/^\/legal\/[a-z-]+(\.html)?$/.test(p)) return p.replace(/\.html$/, '');
+  return 'other';
+}
+
+function cleanDim(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9/_.:-]/g, '').slice(0, 48);
+}
+
+function classifySource(referrer, utm) {
+  const u = cleanDim(utm);
+  if (u) return 'utm:' + u;
+  let host = '';
+  try { host = new URL(referrer).hostname.replace(/^www\./, ''); } catch { return 'direct'; }
+  if (!host) return 'direct';
+  if (/(^|\.)carrieredge\.io$/.test(host)) return 'direct';
+  if (/(^|\.)google\./.test(host)) return 'google';
+  if (/bing\.com|duckduckgo\.com|yahoo\.|ecosia\.org|search\.brave\.com/.test(host)) return 'other-search';
+  if (/facebook\.com|fb\.com|fb\.me|messenger\.com|instagram\.com/.test(host)) return 'facebook';
+  if (/^t\.co$|(^|\.)x\.com$|twitter\.com/.test(host)) return 'x';
+  if (/reddit\.com/.test(host)) return 'reddit';
+  if (/youtube\.com|youtu\.be/.test(host)) return 'youtube';
+  if (/linkedin\.com|lnkd\.in/.test(host)) return 'linkedin';
+  if (/chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google/.test(host)) return 'ai-assistant';
+  return 'ref:' + cleanDim(host);
+}
+
+async function bumpCounts(env, pairs, ms = Date.now()) {
+  if (!env.STATS || !pairs.length) return;
+  const day = dayKey(ms);
+  const stmt = env.STATS.prepare(
+    'INSERT INTO counts (day, metric, dim, n) VALUES (?1, ?2, ?3, 1) ' +
+    'ON CONFLICT(day, metric, dim) DO UPDATE SET n = n + 1');
+  await env.STATS.batch(pairs.map(([m, d]) => stmt.bind(day, m, d || '')));
+}
+
+async function handleTrack(request, env, ctx) {
+  const done = new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  if (!env.STATS) return done;
+  const origin = request.headers.get('Origin') || '';
+  if (origin && !/^https:\/\/(www\.)?carrieredge\.io$/.test(origin)) return done;
+  const ua = request.headers.get('User-Agent') || '';
+  if (!ua || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(ua)) return done;
+  const raw = await request.text();
+  if (raw.length > 2048) return done;
+  let b; try { b = JSON.parse(raw); } catch { return done; }
+  const s = await getSession(request, env);
+  if (s && s.role === 'owner') return done; // your own visits don't count
+
+  const pairs = [];
+  if (b.t === 'view') {
+    const p = normPath(b.p);
+    pairs.push(['view', p]);
+    if (b.l) { pairs.push(['landing', classifySource(b.r, b.u)]); pairs.push(['landing_page', p]); }
+  } else if (b.t === 'event' && TRACK_EVENTS.has(b.e)) {
+    const dim = b.e === 'checkout_click' ? normPath(b.d) : b.e === 'app_page' ? cleanDim(b.d) : '';
+    pairs.push(['event:' + b.e, dim]);
+  }
+  if (pairs.length) ctx.waitUntil(bumpCounts(env, pairs).catch(() => {}));
+  return done;
+}
+
+function rangeBounds(range, now = Date.now()) {
+  const today = dayKey(now);
+  const back = (n) => dayKey(dayStartMs(today) - n * 86400e3);
+  let from, to = today, days;
+  switch (range) {
+    case 'today': from = today; days = 1; break;
+    case 'yesterday': from = to = back(1); days = 1; break;
+    case '30d': from = back(29); days = 30; break;
+    case 'year': from = back(364); days = 365; break;
+    default: range = '7d'; from = back(6); days = 7;
+  }
+  const prevTo = dayKey(dayStartMs(from) - 86400e3);
+  const prevFrom = dayKey(dayStartMs(prevTo) - (days - 1) * 86400e3);
+  return { range, from, to, days, prevFrom, prevTo,
+    fromMs: dayStartMs(from), toMs: dayStartMs(to) + 86400e3,
+    prevFromMs: dayStartMs(prevFrom), prevToMs: dayStartMs(prevTo) + 86400e3 };
+}
+
+function daysBetween(from, to) {
+  const out = [];
+  for (let t = dayStartMs(from); t <= dayStartMs(to); t += 86400e3) out.push(dayKey(t + 1));
+  return out;
+}
+
+async function siteStats(env, rb) {
+  if (!env.STATS) return { connected: false };
+  const q = (from, to) => env.STATS.prepare(
+    'SELECT day, metric, dim, n FROM counts WHERE day BETWEEN ?1 AND ?2').bind(from, to).all();
+  const [cur, prev] = await Promise.all([q(rb.from, rb.to), q(rb.prevFrom, rb.prevTo)]);
+  const sum = (rows, metric, dim) => rows.reduce((a, r) =>
+    a + (r.metric === metric && (dim === undefined || r.dim === dim) ? r.n : 0), 0);
+  const group = (rows, metric) => {
+    const m = {};
+    for (const r of rows) if (r.metric === metric) m[r.dim] = (m[r.dim] || 0) + r.n;
+    return Object.entries(m).map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n);
+  };
+  const c = cur.results || [], p = prev.results || [];
+  const byDay = daysBetween(rb.from, rb.to).map(day => ({
+    day,
+    landings: c.filter(r => r.day === day && r.metric === 'landing').reduce((a, r) => a + r.n, 0),
+    views: c.filter(r => r.day === day && r.metric === 'view').reduce((a, r) => a + r.n, 0),
+  }));
+  const landingPages = group(c, 'landing_page'), views = group(c, 'view'), checkouts = group(c, 'event:checkout_click');
+  const pagesSet = new Set([...landingPages, ...views].map(x => x.name));
+  const pick = (arr, name) => (arr.find(x => x.name === name) || { n: 0 }).n;
+  const pages = [...pagesSet].map(name => ({ path: name, landings: pick(landingPages, name),
+    views: pick(views, name), checkout: pick(checkouts, name) })).sort((a, b) => b.views - a.views);
+  return {
+    connected: true,
+    landings: sum(c, 'landing'), landingsPrev: sum(p, 'landing'),
+    views: sum(c, 'view'), viewsPrev: sum(p, 'view'),
+    byDay,
+    sources: group(c, 'landing'),
+    pages,
+    funnel: { landings: sum(c, 'landing'), calc: sum(c, 'event:session_calc'),
+      pricing: sum(c, 'event:session_pricing'), checkout: sum(c, 'event:session_checkout') },
+    tools: {
+      calc_allin: sum(c, 'event:calc_allin'), calc_sif: sum(c, 'event:calc_sif'), calc_ni: sum(c, 'event:calc_ni'),
+      factor_search: sum(c, 'event:factor_search'), fmcsa: sum(c, 'tool', 'fmcsa'), credit: sum(c, 'tool', 'credit'),
+    },
+    toolsPrev: {
+      calc: sum(p, 'event:calc_allin') + sum(p, 'event:calc_sif') + sum(p, 'event:calc_ni'),
+      searches: sum(p, 'event:factor_search') + sum(p, 'tool', 'fmcsa') + sum(p, 'tool', 'credit'),
+    },
+    appPages: group(c, 'event:app_page'),
+  };
+}
+
+// ── LemonSqueezy (read-only API). Uses people's records in memory only; returns counts.
+async function lsGetAll(env, resource) {
+  const out = [];
+  for (let page = 1; page <= 20; page++) {
+    const res = await fetch(`https://api.lemonsqueezy.com/v1/${resource}?page[size]=100&page[number]=${page}`, {
+      headers: { Accept: 'application/vnd.api+json', Authorization: `Bearer ${env.LEMONSQUEEZY_API_KEY}` } });
+    if (!res.ok) throw new Error(`LemonSqueezy ${resource}: HTTP ${res.status}`);
+    const j = await res.json();
+    out.push(...(j.data || []));
+    const last = j?.meta?.page?.lastPage || 1;
+    if (page >= last) break;
+  }
+  return out;
+}
+
+async function cached(key, ttlSec, fn) {
+  const cache = caches.default;
+  const req = new Request(`https://carrieredge.io/__cache/${key}`);
+  const hit = await cache.match(req);
+  if (hit) return hit.json();
+  const data = await fn();
+  await cache.put(req, new Response(JSON.stringify(data), {
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${ttlSec}` } }));
+  return data;
+}
+
+async function lsSnapshot(env) {
+  return cached('ls-v1', 600, async () => {
+    const [subs, variants, invoices] = await Promise.all([
+      lsGetAll(env, 'subscriptions'), lsGetAll(env, 'variants'), lsGetAll(env, 'subscription-invoices')]);
+    const vmap = {};
+    for (const v of variants) {
+      const a = v.attributes || {};
+      vmap[v.id] = { name: a.name || 'Plan', price: (a.price || 0) / 100,
+        interval: a.interval || 'month', count: a.interval_count || 1 };
+    }
+    const firstPaid = {};
+    for (const inv of invoices) {
+      const a = inv.attributes || {};
+      if (a.status !== 'paid' || !(a.total > 0)) continue;
+      const t = Date.parse(a.created_at), sid = String(a.subscription_id);
+      if (!firstPaid[sid] || t < firstPaid[sid]) firstPaid[sid] = t;
+    }
+    // Strip everything but what the counts need: no names, emails or ids leave this function.
+    return subs.map(s => {
+      const a = s.attributes || {}, v = vmap[String(a.variant_id)] || {};
+      const monthly = v.price ? v.price / ((v.interval === 'year' ? 12 : v.interval === 'week' ? 0.25 : 1) * (v.count || 1)) : 0;
+      return { plan: [a.product_name, a.variant_name].filter(Boolean).join(' · ') || v.name || 'Plan',
+        interval: v.interval || 'month', monthly, status: a.status,
+        created: Date.parse(a.created_at), updated: Date.parse(a.updated_at),
+        cancelled: !!a.cancelled || ['cancelled', 'expired'].includes(a.status),
+        firstPaid: firstPaid[String(s.id)] || null };
+    });
+  });
+}
+
+async function subStats(env, rb) {
+  if (!env.LEMONSQUEEZY_API_KEY) return { connected: false };
+  let subs;
+  try { subs = await lsSnapshot(env); } catch (e) { return { connected: true, error: String(e.message || e) }; }
+  const inR = (t, a, b) => t && t >= a && t < b;
+  const paying = subs.filter(s => ['active', 'past_due'].includes(s.status));
+  const mrr = paying.reduce((a, s) => a + s.monthly, 0);
+  const plans = {};
+  for (const s of subs) {
+    const p = plans[s.plan] || (plans[s.plan] = { plan: s.plan, monthly: 0, annual: 0, onTrial: 0, cancelled: 0, mrr: 0 });
+    if (['active', 'past_due'].includes(s.status)) { s.interval === 'year' ? p.annual++ : p.monthly++; p.mrr += s.monthly; }
+    if (s.status === 'on_trial') p.onTrial++;
+    if (s.cancelled && inR(s.updated, rb.fromMs, rb.toMs)) p.cancelled++;
+  }
+  const events = [];
+  for (const s of subs) {
+    if (inR(s.created, rb.fromMs, rb.toMs)) events.push({ type: 'trial', plan: s.plan, at: s.created });
+    if (inR(s.firstPaid, rb.fromMs, rb.toMs)) events.push({ type: 'paid', plan: s.plan, interval: s.interval, at: s.firstPaid });
+    if (s.cancelled && inR(s.updated, rb.fromMs, rb.toMs)) events.push({ type: 'cancelled', plan: s.plan, at: s.updated });
+  }
+  events.sort((a, b) => b.at - a.at);
+  return {
+    connected: true,
+    mrr: Math.round(mrr * 100) / 100,
+    paying: paying.length,
+    annual: paying.filter(s => s.interval === 'year').length,
+    onTrial: subs.filter(s => s.status === 'on_trial').length,
+    trialsStarted: subs.filter(s => inR(s.created, rb.fromMs, rb.toMs)).length,
+    trialsPrev: subs.filter(s => inR(s.created, rb.prevFromMs, rb.prevToMs)).length,
+    newPaid: subs.filter(s => inR(s.firstPaid, rb.fromMs, rb.toMs)).length,
+    newPaidPrev: subs.filter(s => inR(s.firstPaid, rb.prevFromMs, rb.prevToMs)).length,
+    cancelled: subs.filter(s => s.cancelled && inR(s.updated, rb.fromMs, rb.toMs)).length,
+    byPlan: Object.values(plans).map(p => ({ ...p, mrr: Math.round(p.mrr * 100) / 100 })),
+    byDay: daysBetween(rb.from, rb.to).map(day => ({ day,
+      trials: subs.filter(s => s.created && dayKey(s.created) === day).length,
+      paid: subs.filter(s => s.firstPaid && dayKey(s.firstPaid) === day).length })),
+    recent: events.slice(0, 12),
+  };
+}
+
+// ── Google Search Console (service account, read-only scope)
+function pemToBuf(pem) {
+  const b64 = pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  return Uint8Array.from(atob(b64), c => c.charCodeAt(0)).buffer;
+}
+
+async function googleToken(env) {
+  return cached('gsc-token-v1', 3000, async () => {
+    const sa = JSON.parse(env.GSC_SA_KEY);
+    const now = Math.floor(Date.now() / 1000);
+    const head = toB64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+    const claim = toB64url(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/webmasters.readonly',
+      aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 }));
+    const key = await crypto.subtle.importKey('pkcs8', pemToBuf(sa.private_key),
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+    const sig = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, new TextEncoder().encode(`${head}.${claim}`));
+    const res = await fetch('https://oauth2.googleapis.com/token', { method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `grant_type=${encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer')}&assertion=${head}.${claim}.${b64url(sig)}` });
+    const j = await res.json();
+    if (!j.access_token) throw new Error('Google sign-in failed: ' + (j.error_description || j.error || res.status));
+    return { token: j.access_token };
+  });
+}
+
+async function googleStats(env, rb) {
+  if (!env.GSC_SA_KEY) return { connected: false };
+  try {
+    return await cached(`gsc-v1-${rb.from}-${rb.to}`, 6 * 3600, async () => {
+      const { token } = await googleToken(env);
+      const site = encodeURIComponent(env.GSC_SITE || 'sc-domain:carrieredge.io');
+      const call = (body) => fetch(`https://www.googleapis.com/webmasters/v3/sites/${site}/searchAnalytics/query`, {
+        method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ startDate: rb.from, endDate: rb.to, dataState: 'all', ...body }) }).then(async r => {
+          const j = await r.json();
+          if (!r.ok) throw new Error('Search Console: ' + (j?.error?.message || r.status));
+          return j.rows || [];
+        });
+      const [totals, queries] = await Promise.all([call({}), call({ dimensions: ['query'], rowLimit: 10 })]);
+      const t = totals[0] || { impressions: 0, clicks: 0, ctr: 0, position: 0 };
+      return { connected: true, impressions: t.impressions, clicks: t.clicks,
+        ctr: t.ctr, position: t.position,
+        queries: queries.map(r => ({ q: r.keys[0], impressions: r.impressions, clicks: r.clicks, position: r.position })) };
+    });
+  } catch (e) { return { connected: true, error: String(e.message || e) }; }
+}
+
+async function buildStats(env, range) {
+  const rb = rangeBounds(range);
+  const [site, subs, google] = await Promise.all([siteStats(env, rb), subStats(env, rb), googleStats(env, rb)]);
+  return { range: rb.range, from: rb.from, to: rb.to, generatedAt: new Date().toISOString(), site, subs, google };
+}
+
+const NOSTORE = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store, private' };
+
+async function handleAdminStats(request, env) {
+  if (!await requireOwner(request, env)) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: NOSTORE });
+  const range = new URL(request.url).searchParams.get('range') || '7d';
+  return new Response(JSON.stringify(await buildStats(env, range)), { headers: NOSTORE });
+}
+
+async function handleStatsFeed(request, env) {
+  const auth = request.headers.get('Authorization') || '';
+  const given = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const want = env.STATS_KEY || '';
+  let same = given.length === want.length && want.length >= 32;
+  for (let i = 0; same && i < want.length; i++) if (given.charCodeAt(i) !== want.charCodeAt(i)) same = false;
+  if (!same) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: NOSTORE });
+  const range = new URL(request.url).searchParams.get('range') || 'yesterday';
+  return new Response(JSON.stringify(await buildStats(env, range)), { headers: NOSTORE });
+}
+
+async function handleGrowthPage(request, env) {
+  const owner = await requireOwner(request, env);
+  const origin = new URL(request.url).origin;
+  if (!owner) return Response.redirect(`${origin}/login`, 302);
+  const asset = await env.ASSETS.fetch(new Request(new URL('/admin.html', origin)));
+  return new Response(asset.body, { status: asset.status, headers: {
+    'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-store, private',
+    'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' } });
 }
