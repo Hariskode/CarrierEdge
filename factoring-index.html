@@ -5,29 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CarrierEdge Factoring Tools — Free for Owner-Operators</title>
 <meta name="description" content="Search 300 freight factors with transparency grades. Compare true all-in factoring cost by your volume—not star ratings or paid listings. Free All-In Cost Engine.">
-<meta name="theme-color" content="#4a8fff">
+<meta name="theme-color" content="#0D1220">
+<link rel="canonical" href="https://carrieredge.io/factoring">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CarrierEdge">
+<meta property="og:url" content="https://carrieredge.io/factoring">
+<meta property="og:title" content="Free Factoring Tools for Owner-Operators — CarrierEdge">
+<meta property="og:description" content="Compare true all-in factoring cost, search graded factors, and get a negotiation script. Free, no signup.">
+<meta property="og:image" content="https://carrieredge.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@carrieredge">
+<meta name="twitter:image" content="https://carrieredge.io/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@200;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   --bg:     #080c14;
   --bg2:    #0d1220;
-  --bg3:    #121929;
+  --bg3:    #131B2E;
   --bg4:    #18203a;
   --bg5:    #1e2844;
-  --border: rgba(100,140,255,0.10);
-  --border2:rgba(100,140,255,0.18);
-  --border3:rgba(100,140,255,0.28);
-  --text:   #dde4f8;
-  --text2:  #7a8ab0;
-  --text3:  #44506e;
-  --blue:   #4a8fff;
+  --border: rgba(167,177,194,0.12);
+  --border2:rgba(167,177,194,0.20);
+  --border3:rgba(167,177,194,0.32);
+  --text:   #F3F6FC;
+  --text2:  #A7B1C2;
+  --text3:  #7A8699;
+  --blue:   #3B7BF2;
+  --action: #2F6FE4;
+  --action-hover: #255EC7;
   --green:  #22d47a;
   --amber:  #f5a623;
   --red:    #f05454;
   --purple: #9f7dff;
-  --teal:   #2dd4bf;
-  --font:   'Syne', sans-serif;
+  --teal:   #14B8A6;
+  --font:   'Manrope', system-ui, sans-serif;
   --mono:   'JetBrains Mono', monospace;
 }
 
@@ -53,34 +68,33 @@ a { color:var(--blue); text-decoration:none; }
   top:0;
   z-index:100;
 }
-.logo-lockup { display:flex; align-items:center; gap:12px; }
-.logo-mark {
-  width:38px; height:38px;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  border-radius:10px;
-  display:flex; align-items:center; justify-content:center;
-  font-size:20px;
-  box-shadow:0 0 20px rgba(74,143,255,.3);
-  flex-shrink:0;
-}
-.logo-name { font-size:16px; font-weight:800; letter-spacing:-.4px; }
-.logo-sub  { font-size:10px; color:var(--text3); letter-spacing:.8px; text-transform:uppercase; margin-top:2px; }
+.logo-lockup { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.logo-sub  { font-size:11px; color:var(--text3); letter-spacing:.12em; text-transform:uppercase; font-weight:600; padding-left:16px; border-left:1px solid var(--border2); }
+.wm { display:inline-flex; align-items:flex-end; gap:calc(var(--s) * 0.34); font-family:Inter, system-ui, sans-serif; line-height:1; --s:16px; }
+.wm-slash { width:max(3px, calc(var(--s) * 0.17)); height:calc(var(--s) * 1.2); background:var(--blue); transform:skewX(-22deg); margin-bottom:calc(var(--s) * -0.18); border-radius:1px; flex:none; }
+.wm-text { display:inline-flex; align-items:baseline; font-size:var(--s); }
+.wm-carrier { position:relative; font-weight:200; letter-spacing:0.24em; color:var(--text2); }
+.wm-carrier::after { content:''; position:absolute; left:0; right:0.24em; bottom:calc(var(--s) * -0.22); height:max(1.5px, calc(var(--s) * 0.05)); background:var(--blue); }
+.wm-edge { margin-left:calc(var(--s) * 0.14); font-weight:800; letter-spacing:0.16em; color:var(--blue); }
+.header-link { font-size:13px; font-weight:600; color:var(--text2); }
+.header-link:hover { color:var(--text); }
+a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .header-cta {
   display:flex; align-items:center; gap:10px; flex-wrap:wrap;
 }
 .btn-upgrade {
   display:inline-flex; align-items:center; gap:7px;
-  padding:9px 18px;
-  background:var(--blue);
+  padding:10px 18px;
+  background:var(--action);
   color:#fff;
   font-family:var(--font);
-  font-size:12px; font-weight:800;
-  border:none; border-radius:8px;
+  font-size:13px; font-weight:800;
+  border:none; border-radius:999px;
   cursor:pointer; text-decoration:none;
   letter-spacing:.2px;
   transition:opacity .15s;
 }
-.btn-upgrade:hover { opacity:.88; }
+.btn-upgrade:hover { background:var(--action-hover); }
 .free-badge {
   font-size:10px; font-weight:700;
   padding:3px 10px;
@@ -158,12 +172,12 @@ a { color:var(--blue); text-decoration:none; }
   padding:3px 10px; border-radius:20px;
   font-size:10px; font-weight:700; letter-spacing:.3px;
 }
-.badge-blue     { background:rgba(74,143,255,.1); color:var(--blue); border:1px solid rgba(74,143,255,.2); }
+.badge-blue     { background:rgba(59,123,242,.1); color:var(--blue); border:1px solid rgba(59,123,242,.2); }
 .badge-green    { background:rgba(34,212,122,.1); color:var(--green); border:1px solid rgba(34,212,122,.2); }
 .badge-amber    { background:rgba(245,166,35,.1); color:var(--amber); border:1px solid rgba(245,166,35,.2); }
 .badge-purple   { background:rgba(159,125,255,.1); color:var(--purple); border:1px solid rgba(159,125,255,.2); }
-.badge-teal     { background:rgba(45,212,191,.1); color:var(--teal); border:1px solid rgba(45,212,191,.2); }
-.badge-verified { background:rgba(45,212,191,.12); color:var(--teal); border:1px solid rgba(45,212,191,.3); font-size:9px; padding:2px 8px; }
+.badge-teal     { background:rgba(20,184,166,.1); color:var(--teal); border:1px solid rgba(20,184,166,.2); }
+.badge-verified { background:rgba(20,184,166,.12); color:var(--teal); border:1px solid rgba(20,184,166,.3); font-size:9px; padding:2px 8px; }
 
 /* ── SPONSORED SECTION ── */
 .sponsored-header {
@@ -180,16 +194,16 @@ a { color:var(--blue); text-decoration:none; }
 }
 .sponsored-card {
   background:var(--bg2);
-  border:1.5px solid rgba(45,212,191,.25);
+  border:1.5px solid rgba(20,184,166,.25);
   border-radius:13px; padding:18px 20px;
   position:relative;
   transition:border-color .15s;
 }
-.sponsored-card:hover { border-color:rgba(45,212,191,.45); }
+.sponsored-card:hover { border-color:rgba(20,184,166,.45); }
 .partner-cta {
   display:inline-flex; align-items:center; gap:6px;
   padding:9px 16px;
-  background:var(--teal); color:#000;
+  background:var(--teal); color:#04221F;
   font-family:var(--font); font-size:12px; font-weight:800;
   border:none; border-radius:8px; cursor:pointer;
   text-decoration:none; transition:opacity .15s;
@@ -204,14 +218,14 @@ a { color:var(--blue); text-decoration:none; }
   text-decoration:none; transition:border-color .15s;
 }
 .partner-cta-ghost:hover { border-color:var(--border3); color:var(--text); }
-.badge-teal   { background:rgba(45,212,191,.1); color:var(--teal); border:1px solid rgba(45,212,191,.2); }
+.badge-teal   { background:rgba(20,184,166,.1); color:var(--teal); border:1px solid rgba(20,184,166,.2); }
 
 /* ── TABLE ── */
 .tbl-wrap { overflow-x:auto; border-radius:10px; border:1px solid var(--border); }
 table { width:100%; border-collapse:collapse; font-size:12px; }
 th { text-align:left; padding:9px 13px; background:var(--bg3); color:var(--text3); font-size:10px; font-weight:700; letter-spacing:.5px; white-space:nowrap; }
 td { padding:9px 13px; border-top:1px solid var(--border); color:var(--text2); vertical-align:middle; }
-tr:hover td { background:rgba(74,143,255,.03); }
+tr:hover td { background:rgba(59,123,242,.03); }
 .pill { display:inline-flex; align-items:center; padding:2px 8px; border-radius:12px; font-size:10px; font-weight:700; }
 .pill-g { background:rgba(34,212,122,.1); color:var(--green); border:1px solid rgba(34,212,122,.2); }
 .pill-a { background:rgba(245,166,35,.1); color:var(--amber); border:1px solid rgba(245,166,35,.2); }
@@ -221,8 +235,8 @@ tr:hover td { background:rgba(74,143,255,.03); }
 
 /* ── UPGRADE NUDGE BANNER ── */
 .upgrade-banner {
-  background:linear-gradient(135deg,rgba(74,143,255,.07),rgba(159,125,255,.07));
-  border:1px solid rgba(74,143,255,.2);
+  background:var(--bg2);
+  border:1px solid rgba(59,123,242,.35);
   border-radius:12px;
   padding:16px 20px;
   display:flex;
@@ -248,8 +262,8 @@ tr:hover td { background:rgba(74,143,255,.03); }
 
 /* ── HERO ── */
 .hero {
-  background:linear-gradient(135deg,rgba(74,143,255,.06),rgba(159,125,255,.04));
-  border:1px solid rgba(74,143,255,.15);
+  background:var(--bg2);
+  border:1px solid var(--border);
   border-radius:16px;
   padding:28px 30px;
   margin-bottom:28px;
@@ -294,7 +308,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
 .fd-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
 .fd-badge-inc{background:rgba(245,166,35,.12);color:var(--amber);border:1px solid rgba(245,166,35,.28)}
 .fd-badge-pass{background:rgba(34,212,122,.12);color:var(--green);border:1px solid rgba(34,212,122,.28)}
-.fd-badge-partner{background:rgba(45,212,191,.12);color:var(--teal);border:1px solid rgba(45,212,191,.28)}
+.fd-badge-partner{background:rgba(20,184,166,.12);color:var(--teal);border:1px solid rgba(20,184,166,.28)}
 .fd-link{font-size:12px;color:var(--blue);text-decoration:none}
 .fd-link:hover{text-decoration:underline}
 .fd-v1{font-size:11px;color:var(--text2);margin-top:8px;line-height:1.55}
@@ -306,13 +320,12 @@ tr:hover td { background:rgba(74,143,255,.03); }
 <!-- HEADER -->
 <header class="site-header">
   <div class="logo-lockup">
-    <div class="logo-mark">🚛</div>
-    <div>
-      <div class="logo-name">CarrierEdge</div>
-      <div class="logo-sub">Free Factoring Tools</div>
-    </div>
+    <a href="/" class="wm" aria-label="CarrierEdge home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">EDGE</span></span></a>
+    <div class="logo-sub">Free Factoring Tools</div>
   </div>
   <div class="header-cta">
+    <a href="/" class="header-link">Home</a>
+    <a href="/pricing" class="header-link">Pricing</a>
     <span class="free-badge">Free · No Signup</span>
     <a href="/pricing" class="btn-upgrade">Upgrade to CarrierEdge Full Suite →</a>
   </div>
@@ -382,7 +395,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
           </tr>
         </thead>
         <tbody>
-          <tr style="background:rgba(45,212,191,.03)">
+          <tr style="background:rgba(20,184,166,.03)">
             <td>
               <strong style="color:var(--text)">Triumph Business Capital</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
@@ -397,7 +410,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
             <td>Small fleets, O/O</td>
             <td>⭐⭐⭐⭐⭐</td>
           </tr>
-          <tr style="background:rgba(45,212,191,.03)">
+          <tr style="background:rgba(20,184,166,.03)">
             <td>
               <strong style="color:var(--text)">OTR Capital</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
@@ -412,7 +425,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
             <td>All carrier sizes</td>
             <td>⭐⭐⭐⭐⭐</td>
           </tr>
-          <tr style="background:rgba(45,212,191,.03)">
+          <tr style="background:rgba(20,184,166,.03)">
             <td>
               <strong style="color:var(--text)">Porter Freight Funding</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
@@ -802,7 +815,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
         </div>
       </div>
       <div class="tip" style="margin-top:16px">
-        <div class="tip-ico">💡</div>
+        <div class="tip-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div>
         <div>
           <div class="tip-title">The Math on Non-Recourse</div>
           <div class="tip-body">At $84k/month, the extra 0.5% for non-recourse costs about $420/month ($5,040/year). One bad broker invoice for $3,000–$5,000 — which happens to most carriers within 2–3 years — costs more than 6 months of that premium. The math usually favors non-recourse.</div>
@@ -908,7 +921,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
     </div>
 
     <!-- What carriers see -->
-    <div class="card" style="margin-bottom:18px;border-color:rgba(45,212,191,.25)">
+    <div class="card" style="margin-bottom:18px;border-color:rgba(20,184,166,.25)">
       <div class="card-header">
         <div class="card-title">Who's Using This Index</div>
         <span class="badge badge-teal">Your audience</span>
@@ -997,7 +1010,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
     </div>
 
     <!-- CTA -->
-    <div style="background:linear-gradient(135deg,rgba(45,212,191,.08),rgba(74,143,255,.06));border:1.5px solid rgba(45,212,191,.3);border-radius:16px;padding:28px 30px;text-align:center">
+    <div style="background:var(--bg2);border:1.5px solid rgba(20,184,166,.4);border-radius:16px;padding:28px 30px;text-align:center">
       <div style="font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px">Ready to reach owner-operators who are actively choosing a factor?</div>
       <div style="font-size:13px;color:var(--text2);max-width:480px;margin:0 auto 20px;line-height:1.65">Send us your fee schedule and we'll run the numbers to confirm your data in the index is accurate. Then we talk terms.</div>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -1011,6 +1024,7 @@ tr:hover td { background:rgba(74,143,255,.03); }
 </main>
 
 <footer class="site-footer">
+  <div style="margin-bottom:14px"><a href="/" class="wm" style="--s:14px" aria-label="CarrierEdge home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">EDGE</span></span></a></div>
   <div style="margin-bottom:6px"><strong style="color:var(--text2)">CarrierEdge Factoring Tools</strong> — Free for owner-operators and small fleets.</div>
   <div>Rates and fee data represent 2026 industry benchmarks. Always verify directly with each factoring company before signing. CE Verified Partners pay a referral fee — this does not affect index rankings, which are always objective.</div>
   <div style="margin-top:10px"><a href="/pricing">Try CarrierEdge Full Suite — P&amp;L, Fleet, FMCSA, AI Advisor &amp; more →</a></div>
@@ -1114,7 +1128,7 @@ function renderSponsored() {
           <div style="font-size:11px;color:var(--text3);margin-top:2px">${f.tagline}</div>
         </div>
       </div>
-      <div style="background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.2);border-radius:8px;padding:10px 13px;margin-bottom:13px">
+      <div style="background:rgba(20,184,166,.06);border:1px solid rgba(20,184,166,.2);border-radius:8px;padding:10px 13px;margin-bottom:13px">
         <div style="font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">CE Carrier Offer</div>
         <div style="font-size:12px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
       </div>
@@ -1309,7 +1323,7 @@ function runAllIn() {
               <div>
                 <div style="font-size:13px;font-weight:800">${f.name}</div>
                 <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">
-                  ${f.tier === 'verified' ? `<span style="font-size:9px;padding:1px 7px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.3);border-radius:10px;color:var(--teal);font-weight:700">✓ CE Verified</span>` : ''}
+                  ${f.tier === 'verified' ? `<span style="font-size:9px;padding:1px 7px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);border-radius:10px;color:var(--teal);font-weight:700">✓ CE Verified</span>` : ''}
                   <span style="font-size:9px;padding:1px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2)">${f.recourseType}</span>
                   ${f.contractMonths > 0
                     ? `<span style="font-size:9px;padding:1px 7px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2);border-radius:10px;color:var(--amber)">${f.contractMonths}mo contract</span>`
@@ -1360,7 +1374,7 @@ function runAllIn() {
           </div>
 
           ${f.tier === 'verified' ? `
-          <div style="background:rgba(45,212,191,.05);border:1px solid rgba(45,212,191,.2);border-radius:8px;padding:9px 12px;margin-bottom:11px">
+          <div style="background:rgba(20,184,166,.05);border:1px solid rgba(20,184,166,.2);border-radius:8px;padding:9px 12px;margin-bottom:11px">
             <div style="font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">✓ CE Carrier Offer</div>
             <div style="font-size:11px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
           </div>
@@ -1448,7 +1462,7 @@ function runSIF() {
     vBody  = `Your $${reserves.toLocaleString()} reserves won't cover the $${Math.round(fixedInGap).toLocaleString()} in fixed obligations that hit during your ${gapDays}-day cash gap. Without factoring, you'll be negative $${Math.abs(Math.round(cashAtRisk)).toLocaleString()} before brokers pay. Factoring at $${Math.round(bestCost).toLocaleString()}/mo is not optional — it's what keeps the wheels turning.`;
   } else if (thinReserves && !fastPay) {
     vTitle = 'Factor — Thin Reserves, Real Risk';
-    vIcon  = '⚡';
+    vIcon  = '!';
     vColor = 'var(--amber)';
     vBg    = 'rgba(245,166,35,.06)';
     vBorder= 'rgba(245,166,35,.3)';
@@ -1464,19 +1478,19 @@ function runSIF() {
     vBody  = `At ${avgDays}-day payment terms, your brokers pay fast. Your $${reserves.toLocaleString()} reserves cover the ${gapDays}-day gap with room to spare (${Math.round(coverageDays)} days of coverage). Factoring $${Math.round(annualFactor).toLocaleString()}/yr would be pure overhead. Put that money into your reserve fund instead.`;
   } else if (factorWins) {
     vTitle = 'Factor — Cheaper Than Your Alternatives';
-    vIcon  = '💡';
+    vIcon  = '$';
     vColor = 'var(--blue)';
-    vBg    = 'rgba(74,143,255,.06)';
-    vBorder= 'rgba(74,143,255,.3)';
-    vBadge = 'background:rgba(74,143,255,.15);color:var(--blue);border:1px solid rgba(74,143,255,.3)';
+    vBg    = 'rgba(59,123,242,.06)';
+    vBorder= 'rgba(59,123,242,.3)';
+    vBadge = 'background:rgba(59,123,242,.15);color:var(--blue);border:1px solid rgba(59,123,242,.3)';
     vBody  = `Factoring at $${Math.round(bestCost).toLocaleString()}/mo costs less than bridging the same cash gap with your ${altApr}% credit line ($${Math.round(altMonthlyCost).toLocaleString()}/mo equivalent). You save $${Math.round(annualSaving).toLocaleString()}/yr vs using alternative capital. Your reserves are adequate, but factoring actively improves your cash position.`;
   } else {
     vTitle = 'Factor Selectively — Mixed Picture';
     vIcon  = '↗';
     vColor = 'var(--teal)';
-    vBg    = 'rgba(45,212,191,.06)';
-    vBorder= 'rgba(45,212,191,.3)';
-    vBadge = 'background:rgba(45,212,191,.15);color:var(--teal);border:1px solid rgba(45,212,191,.25)';
+    vBg    = 'rgba(20,184,166,.06)';
+    vBorder= 'rgba(20,184,166,.3)';
+    vBadge = 'background:rgba(20,184,166,.15);color:var(--teal);border:1px solid rgba(20,184,166,.25)';
     vBody  = `You have enough reserves to wait out most brokers, but ${avgDays}-day terms still tie up $${Math.round(receivablesInFlight).toLocaleString()} in receivables at any given time. Factor invoices from new brokers or large loads — self-collect from your established, fast-pay relationships.`;
   }
 
