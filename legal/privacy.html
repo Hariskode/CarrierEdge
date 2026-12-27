@@ -289,23 +289,23 @@
       <h2>3. Optional third-party API calls</h2>
       <p>Some features make outbound requests directly from your browser to external services. These are always optional and always initiated by your own action:</p>
       <p><strong>Anthropic (AI Advisor).</strong> If you use the AI Advisor, your prompt is sent directly from your browser to Anthropic's API using your own API key. CarrierEdge does not proxy, log, or store these requests.</p>
-      <p><strong>FMCSA SAFER.</strong> Carrier lookups go directly from your browser to the FMCSA public API. No data is stored or proxied by CarrierEdge.</p>
+      <p><strong>FMCSA lookups and broker credit checks.</strong> When you look up a carrier or broker, or run a broker credit check, the request goes through our server to the FMCSA public API or a business-credit data provider, so API keys stay off your device. We pass along only the MC or DOT number or company name you searched. We don't store your searches; we keep only a daily count of how many lookups were run.</p>
       <p><strong>EIA Diesel Prices.</strong> Fuel price lookups go directly from your browser to the U.S. Energy Information Administration's public API.</p>
     </div>
 
     <div class="legal-section">
       <h2>4. Subscription and billing</h2>
-      <p>Payments and subscription management are handled by Lemon Squeezy. When you subscribe, Lemon Squeezy collects your email address and payment information subject to their own privacy policy. We receive only your license key and subscription status. See <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy's Privacy Policy</a> for details on how they handle your billing data.</p>
+      <p>Payments and subscription management are handled by Lemon Squeezy. When you subscribe, Lemon Squeezy collects your email address and payment information subject to their own privacy policy. Lemon Squeezy shares your email address, license key and subscription status with us. We store your email, your subscription status and a hashed (scrambled, not readable) version of your password so you can log in. We never see or store your card details. We also read subscription records from Lemon Squeezy to count trials, sign-ups and cancellations; those counts contain no personal details. See <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy's Privacy Policy</a> for details on how they handle your billing data.</p>
     </div>
 
     <div class="legal-section">
       <h2>5. Cookies and tracking</h2>
-      <p>CarrierEdge does not use advertising cookies, tracking pixels, or cross-site identifiers. The Cloudflare Web Analytics script is cookieless and GDPR-compliant by design. The app uses localStorage and IndexedDB solely to store your data and preferences locally.</p>
+      <p>CarrierEdge does not use advertising cookies, tracking pixels, or cross-site identifiers. The Cloudflare Web Analytics script is cookieless and GDPR-compliant by design. The app uses localStorage and IndexedDB solely to store your data and preferences locally. A login cookie keeps you signed in, and the site uses your browser's session storage for the length of a visit so each visit is counted once; it clears when you close the tab.</p>
     </div>
 
     <div class="legal-section">
       <h2>6. Data deletion</h2>
-      <p>Since your data lives in your browser, you can delete it at any time by clearing CarrierEdge's site data in your browser settings. Cancelling your subscription does not delete your local data — it only removes access to member-only features.</p>
+      <p>Since your data lives in your browser, you can delete it at any time by clearing CarrierEdge's site data in your browser settings. Cancelling your subscription does not delete your local data — it only removes access to member-only features. To delete your account (your email and login), email hello@carrieredge.io.</p>
     </div>
 
     <div class="legal-section">
