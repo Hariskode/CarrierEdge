@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing — CarrierEdge</title>
-<meta name="description" content="One plan, everything included. $19.99/month with a 7-day free trial. No contracts, cancel anytime.">
+<meta name="description" content="Every tool in every plan, priced by the trucks you run. Owner-Operator $19.99/month with a 7-day free trial. Fleet plans coming soon.">
 <link rel="canonical" href="https://carrieredge.io/pricing">
 <meta name="theme-color" content="#0D1220">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CarrierEdge">
 <meta property="og:url" content="https://carrieredge.io/pricing">
-<meta property="og:title" content="CarrierEdge Pricing — $19.99/mo, everything included">
-<meta property="og:description" content="One plan for owner-operators and 1–10 truck fleets. 7-day free trial, cancel anytime.">
+<meta property="og:title" content="CarrierEdge Pricing — every tool, priced by your trucks">
+<meta property="og:description" content="Owner-Operator (1–4 trucks) $19.99/mo with a 7-day free trial. Fleet plans coming soon.">
 <meta property="og:image" content="https://carrieredge.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@carrieredge">
@@ -98,6 +98,53 @@ a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px
 .tools-card h2 { margin: 6px 0 6px; font-size: 26px; font-weight: 800; }
 .tools-card p { margin: 0; font-size: 16px; color: var(--text-secondary); line-height: 1.55; }
 
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.seg { display: flex; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 999px; }
+.seg button { font: inherit; font-size: 14px; font-weight: 800; border: 0; border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; background: transparent; color: var(--text-secondary); }
+.seg button[aria-pressed="true"] { background: var(--brand-action-blue); color: #fff; }
+.stepper { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); padding: 4px 6px 4px 18px; border-radius: 999px; }
+.stepper span.l { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
+.stepper button { font: inherit; font-size: 20px; font-weight: 700; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg-elevated); color: var(--text-primary); cursor: pointer; }
+.stepper output { font-family: var(--mono); font-size: 18px; min-width: 32px; text-align: center; }
+.fitline { margin: 14px 0 0; font-size: 15px; color: var(--text-secondary); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: stretch; max-width: 1140px; }
+.card { background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.card.fits { border-color: var(--brand-action-blue); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
+.card h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; }
+.badge-fit { background: var(--brand-action-blue); color: #fff; }
+.badge-soon { background: rgba(245,166,35,0.14); color: #F5A623; }
+.card .trucks { font-size: 15px; font-weight: 700; color: var(--accent-tools-teal); }
+.price { display: flex; align-items: baseline; gap: 6px; }
+.price .mono { font-size: 44px; line-height: 1; }
+.price .per { font-size: 16px; color: var(--text-secondary); }
+.price-sub { font-size: 14px; color: var(--text-secondary); margin-top: 8px; min-height: 20px; }
+.card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4; flex-grow: 1; }
+.card li { display: flex; gap: 10px; } .card li svg { flex: none; margin-top: 1px; }
+.card .btn { display: block; width: 100%; font-size: 16px; font-weight: 800; padding: 16px; border: 0; cursor: pointer; font-family: inherit; }
+.btn-soon { background: transparent; color: var(--text-primary); border: 1px solid var(--brand-action-blue) !important; }
+.btn-soon:hover { background: rgba(47,111,228,0.12); color: var(--text-primary); }
+.fine { font-size: 13px; color: var(--text-muted); text-align: center; min-height: 18px; margin: 0; }
+.notify { display: flex; flex-direction: column; gap: 10px; }
+.card [hidden] { display: none !important; }
+.notify label { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.notify .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.notify input[type=email] { flex: 1 1 180px; min-width: 0; min-height: 48px; background: var(--bg-canvas); border: 1px solid #1E273A; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--text-primary); }
+.notify input[type=email]:focus { outline: none; border-color: var(--brand-logo-blue); }
+.notify button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--brand-action-blue); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.notify .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notify .msg { font-size: 14px; color: var(--accent-tools-teal); margin: 0; min-height: 20px; }
+.notify .msg.err { color: #F5A623; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 1140px; padding-top: 22px; }
+.fact { background: var(--bg-surface); border-radius: 18px; padding: 20px 22px; }
+.fact b { font-size: 16px; } .fact p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.included { max-width: 1140px; padding-top: 72px; }
+.included h2 { margin: 0 0 18px; font-size: 30px; font-weight: 800; letter-spacing: -0.015em; }
+.included ul { margin: 0; padding: 26px 28px; list-style: none; background: var(--bg-surface); border-radius: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 13px 32px; font-size: 15px; line-height: 1.45; }
+.included li { display: flex; gap: 12px; } .included li svg { flex: none; margin-top: 2px; }
+.wide { max-width: 1188px; }
+
 footer { border-top: 1px solid var(--border-subtle); }
 .foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; padding-top: 32px; padding-bottom: 32px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 20px 24px; }
@@ -118,20 +165,119 @@ footer { border-top: 1px solid var(--border-subtle); }
 </header>
 
 <main>
-  <section class="wrap hero">
+  <section class="wrap hero wide">
     <div class="eyebrow">PRICING</div>
-    <h1>One plan. Everything included.</h1>
-    <p>For owner-operators and 1–10 truck fleets. Try it free for 7 days, cancel anytime.</p>
+    <h1>Every tool in every plan. You pay by the trucks you run.</h1>
+    <p>7-day free trial. No contracts. Cancel anytime.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Billing">
+        <button type="button" data-bill="monthly" aria-pressed="true">Monthly</button>
+        <button type="button" data-bill="annual" aria-pressed="false">Annual · 2 months free</button>
+      </div>
+      <div class="stepper">
+        <span class="l" id="trucks-l">How many trucks?</span>
+        <button type="button" data-step="-1" aria-label="Fewer trucks">−</button>
+        <output id="trucks" aria-labelledby="trucks-l" aria-live="polite">1</output>
+        <button type="button" data-step="1" aria-label="More trucks">+</button>
+      </div>
+    </div>
+    <p class="fitline" id="fitline" aria-live="polite">1 truck → Owner-Operator</p>
   </section>
 
-  <section class="wrap" aria-label="Plan">
-    <div class="plan">
-      <div class="eyebrow" style="color:var(--text-secondary)">CARRIEREDGE FULL SUITE</div>
-      <div class="plan-price"><span class="mono">$19.99</span><span>/mo</span></div>
-      <p class="plan-note"><span class="nw">7-day free trial</span> · <span class="nw">then $19.99/mo</span> · <span class="nw">No contracts</span> · <span class="nw">Cancel anytime</span></p>
-      <hr>
-      <div class="eyebrow">EVERYTHING INCLUDED</div>
+  <section class="wrap plans" aria-label="Plans">
+    <div class="card fits" data-plan="oo">
+      <div class="card-top"><h2>Owner-Operator</h2><span class="badge badge-fit">FITS YOUR FLEET</span></div>
+      <div class="trucks">1–4 trucks</div>
+      <div>
+        <div class="price"><span class="mono" data-m="$19.99" data-a="$199">$19.99</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
+        <div class="price-sub" data-m="or $199/yr with annual (coming soon)" data-a="$16.58/mo · save $40.88 a year">or $199/yr with annual (coming soon)</div>
+      </div>
       <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Every CarrierEdge tool</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Unlimited drivers</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Email support from the founder</li>
+      </ul>
+      <div data-show="monthly">
+        <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/5db7d7e0-9a66-4b0f-b6fe-ab38a0c41a6b" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
+        <p class="fine" style="margin-top:10px">Free for 7 days, then $19.99/mo</p>
+      </div>
+      <div data-show="annual" hidden>
+        <button type="button" class="btn btn-soon" data-open="oo-annual">Coming soon · Notify me</button>
+        
+      <form class="notify" method="POST" action="/api/notify" data-plan="oo-annual" hidden>
+        <label for="n-oo-annual">Email me when annual Owner-Operator billing opens</label>
+        <div class="row"><input id="n-oo-annual" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com"><button type="submit">Notify me</button></div>
+        <input type="hidden" name="plan" value="oo-annual">
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="msg" role="status"></p>
+        <p class="fine">One email when it opens. Nothing else.</p>
+      </form>
+      </div>
+    </div>
+
+    <div class="card" data-plan="fleet">
+      <div class="card-top"><h2>Fleet</h2><span class="badge badge-soon">COMING SOON</span></div>
+      <div class="trucks">5–15 trucks</div>
+      <div>
+        <div class="price"><span class="mono" data-m="$59" data-a="$590">$59</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
+        <div class="price-sub" data-m="or $590/yr with annual" data-a="$49.17/mo · save $118 a year">or $590/yr with annual</div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Every CarrierEdge tool</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Unlimited drivers</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Priority support from the founder</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Help setting up your fleet</li>
+      </ul>
+      <div>
+        <button type="button" class="btn btn-soon" data-open="fleet">Coming soon · Notify me</button>
+        
+      <form class="notify" method="POST" action="/api/notify" data-plan="fleet" hidden>
+        <label for="n-fleet">Email me when the Fleet plan opens</label>
+        <div class="row"><input id="n-fleet" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com"><button type="submit">Notify me</button></div>
+        <input type="hidden" name="plan" value="fleet">
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="msg" role="status"></p>
+        <p class="fine">One email when it opens. Nothing else.</p>
+      </form>
+      </div>
+    </div>
+
+    <div class="card" data-plan="plus">
+      <div class="card-top"><h2>Fleet+</h2><span class="badge badge-soon">COMING SOON</span></div>
+      <div class="trucks">16+ trucks</div>
+      <div>
+        <div class="price"><span class="mono">Custom</span></div>
+        <div class="price-sub">Priced for your fleet size</div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Everything in Fleet</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Volume pricing</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Onboarding for your office and drivers</li>
+      </ul>
+      <div>
+        <button type="button" class="btn btn-soon" data-open="fleet-plus">Coming soon · Notify me</button>
+        
+      <form class="notify" method="POST" action="/api/notify" data-plan="fleet-plus" hidden>
+        <label for="n-fleet-plus">Email me when Fleet+ opens</label>
+        <div class="row"><input id="n-fleet-plus" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com"><button type="submit">Notify me</button></div>
+        <input type="hidden" name="plan" value="fleet-plus">
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <p class="msg" role="status"></p>
+        <p class="fine">One email when it opens. Nothing else.</p>
+      </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap facts" aria-label="How plans work">
+    <div class="fact"><b>A truck = one power unit</b><p>Count the tractors you run. Trailers don't count.</p></div>
+    <div class="fact"><b>Drivers are unlimited</b><p>Give every driver access. It never changes your price.</p></div>
+    <div class="fact"><b>Already subscribed?</b><p>You keep $19.99/mo for as long as you stay, whatever your truck count.</p></div>
+  </section>
+
+  <section class="wrap included">
+    <h2>Everything included, in every plan</h2>
+    <ul>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>P&amp;L Tracker with RPM math + CSV export</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Factoring Decision Engine (personalized offers, All-In Engine, SIF)</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Invoice Factoring Pipeline + DSO tracking</li>
@@ -146,14 +292,15 @@ footer { border-top: 1px solid var(--border-subtle); }
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Works offline forever</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>4 UI themes (Terminal, Command, Field, Intelligence)</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Your data never leaves your device</li>
-      </ul>
-      <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/5db7d7e0-9a66-4b0f-b6fe-ab38a0c41a6b" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
-      <p class="plan-sub">No charge for 7 days. After your trial, $19.99/mo — cancel anytime before then and pay nothing.<br>Your license key is emailed instantly. Enter it in <strong>Settings → Membership</strong> to unlock the full suite.</p>
-    </div>
+    </ul>
+    <p class="plan-sub">Your license key is emailed instantly after checkout. Enter it in <strong>Settings → Membership</strong> to unlock the full suite.</p>
   </section>
 
   <section class="wrap faq">
     <h2>Questions</h2>
+    <div class="faq-row"><h3>What counts as a truck?</h3><p>One power unit, whether you own it or lease it. Trailers and drivers don't count. Run 1–4 trucks and you're on Owner-Operator; 5–15 is Fleet.</p></div>
+    <div class="faq-row"><h3>When do the Fleet plans and annual billing open?</h3><p>Soon. Tap <strong>Notify me</strong> on the plan you want and we'll send you one email when it opens. Until then, fleets can start on Owner-Operator.</p></div>
+    <div class="faq-row"><h3>How will annual billing work?</h3><p>You pay for 10 months and get 12: $199 a year for Owner-Operator, $590 for Fleet. The 7-day free trial still comes first. See the <a href="/legal/refund.html">refund policy</a> for details.</p></div>
     <div class="faq-row"><h3>What happens to my data if I cancel?</h3><p>It stays in your browser forever. CarrierEdge never stores your data on any server. Cancellation only removes access to member-only features — your P&amp;L records, fleet data, and invoices remain exactly where you left them.</p></div>
     <div class="faq-row"><h3>Do I need an internet connection?</h3><p>Only for the initial load and optional live data (FMCSA lookups, EIA diesel prices, AI Advisor). Everything else — your P&amp;L, fleet tracker, factoring tools — works fully offline once the app is loaded.</p></div>
     <div class="faq-row"><h3>Can I try before paying?</h3><p>Yes. Use the <a href="/factoring">Free Factoring Tools</a> with no account required. The full dashboard also loads with demo data so you can explore every screen before subscribing.</p></div>
@@ -186,6 +333,61 @@ footer { border-top: 1px solid var(--border-subtle); }
   </div>
 </footer>
 
+<script>
+(function () {
+  var annual = false, trucks = 1;
+  var $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  function paint() {
+    $$('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.bill === 'annual') === annual)); });
+    $$('[data-m]').forEach(function (e) { e.textContent = annual ? e.dataset.a : e.dataset.m; });
+    $$('[data-show]').forEach(function (e) { e.hidden = (e.dataset.show === 'annual') !== annual; });
+    var fit = trucks <= 4 ? 'oo' : trucks <= 15 ? 'fleet' : 'plus';
+    var names = { oo: 'Owner-Operator', fleet: 'Fleet', plus: 'Fleet+' };
+    $$('.card').forEach(function (c) {
+      var on = c.dataset.plan === fit;
+      c.classList.toggle('fits', on);
+      var top = c.querySelector('.card-top'), badge = top.querySelector('.badge');
+      var soon = c.dataset.plan !== 'oo' || annual;
+      badge.className = 'badge ' + (on ? 'badge-fit' : soon ? 'badge-soon' : 'badge-fit');
+      badge.textContent = on ? 'FITS YOUR FLEET' : soon ? 'COMING SOON' : '';
+      badge.hidden = !on && !soon;
+    });
+    document.getElementById('trucks').textContent = trucks >= 30 ? '30+' : trucks;
+    document.getElementById('fitline').textContent = (trucks === 1 ? '1 truck' : (trucks >= 30 ? '30+' : trucks) + ' trucks') + ' → ' + names[fit] +
+      (fit === 'oo' ? '' : ' (coming soon — start on Owner-Operator today)');
+  }
+  $$('.seg button').forEach(function (b) { b.addEventListener('click', function () { annual = b.dataset.bill === 'annual'; paint(); }); });
+  $$('.stepper button').forEach(function (b) { b.addEventListener('click', function () { trucks = Math.min(30, Math.max(1, trucks + Number(b.dataset.step))); paint(); }); });
+  $$('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.parentNode.querySelector('form.notify');
+      b.hidden = true; f.hidden = false; f.querySelector('input[type=email]').focus();
+    });
+  });
+  $$('form.notify').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]');
+      msg.className = 'msg'; msg.textContent = 'Saving…'; btn.disabled = true;
+      fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email: f.email.value, plan: f.plan.value, company: f.company.value, trucks: trucks }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (!x.ok) throw new Error(x.d && x.d.error || 'Could not save');
+          msg.textContent = "You're on the list. We'll email you when it opens.";
+          f.querySelector('.row').hidden = true;
+        })
+        .catch(function (e) { msg.className = 'msg err'; msg.textContent = e.message + '. Try again or email hello@carrieredge.io.'; btn.disabled = false; });
+    });
+  });
+  if (/[?&]notified=1/.test(location.search)) {
+    var p = (location.search.match(/[?&]plan=([a-z-]+)/) || [])[1];
+    var f = p && document.querySelector('form.notify[data-plan="' + p + '"]');
+    if (f) { f.hidden = false; f.parentNode.querySelector('[data-open]').hidden = true; f.querySelector('.row').hidden = true; f.querySelector('.msg').textContent = "You're on the list. We'll email you when it opens."; }
+  }
+  paint();
+})();
+</script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c027ef53-4be2-4c91-9761-4c3083caca1b"}'></script>
 <script src="/t.js" defer></script>
 </body>

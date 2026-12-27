@@ -7,6 +7,8 @@ export default {
     if (path === '/api/t' && request.method === 'POST') return handleTrack(request, env, ctx);
     if (path === '/api/stats-feed')       return handleStatsFeed(request, env);
     if (path === '/api/admin/stats')      return handleAdminStats(request, env);
+    if (path === '/api/notify' && request.method === 'POST') return handleNotify(request, env, ctx);
+    if (path === '/api/admin/notify')     return handleAdminNotify(request, env);
     if (path === '/admin.html')           return Response.redirect(`${url.origin}/admin`, 302);
 
     // ── Auth routes (always public) ──────────────────────────────
@@ -1364,4 +1366,60 @@ async function handleGrowthPage(request, env) {
   return new Response(asset.body, { status: asset.status, headers: {
     'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-store, private',
     'X-Robots-Tag': 'noindex, nofollow', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' } });
+}
+
+// ── "Notify me" list for plans that aren't open yet (pricing page)
+//   KV CE_AUTH key notify:<plan>:<email> → { email, plan, trucks, at }. Emails only, for one launch email.
+const NOTIFY_PLANS = { 'oo-annual': 'Owner-Operator annual', fleet: 'Fleet', 'fleet-plus': 'Fleet+' };
+
+async function handleNotify(request, env, ctx) {
+  const origin = new URL(request.url).origin;
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const reply = (status, body) => wantsJson
+    ? new Response(JSON.stringify(body), { status, headers: NOSTORE })
+    : Response.redirect(`${origin}/pricing?${status < 300 ? 'notified=1&plan=' + encodeURIComponent(body.plan || '') : 'notify_error=1'}`, 303);
+  const o = request.headers.get('Origin') || '';
+  if (o && !/^https:\/\/(www\.)?carrieredge\.io$/.test(o) && !/^http:\/\/localhost(:\d+)?$/.test(o)) return reply(403, { error: 'Not allowed' });
+  let b = {};
+  try {
+    const ct = request.headers.get('Content-Type') || '';
+    if (ct.includes('application/json')) b = await request.json();
+    else { const f = await request.formData(); b = Object.fromEntries(f.entries()); }
+  } catch { return reply(400, { error: 'Bad request' }); }
+  const email = String(b.email || '').trim().toLowerCase();
+  const plan = String(b.plan || '');
+  if (b.company) return reply(200, { ok: true, plan }); // honeypot: pretend success
+  if (!NOTIFY_PLANS[plan]) return reply(400, { error: 'Unknown plan' });
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: 'Enter a valid email' });
+  const key = `notify:${plan}:${email}`;
+  if (!(await env.CE_AUTH.get(key))) {
+    const trucks = Math.max(0, Math.min(999, parseInt(b.trucks, 10) || 0)) || null;
+    await env.CE_AUTH.put(key, JSON.stringify({ email, plan, trucks, at: new Date().toISOString() }));
+    if (env.STATS) ctx.waitUntil(bumpCounts(env, [['event:notify', plan]]).catch(() => {}));
+  }
+  return reply(200, { ok: true, plan });
+}
+
+async function handleAdminNotify(request, env) {
+  if (!await requireOwner(request, env)) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: NOSTORE });
+  const rows = [];
+  let cursor;
+  do {
+    const page = await env.CE_AUTH.list({ prefix: 'notify:', cursor });
+    for (const k of page.keys) {
+      const v = await env.CE_AUTH.get(k.name);
+      if (v) { const r = JSON.parse(v); rows.push({ ...r, planName: NOTIFY_PLANS[r.plan] || r.plan }); }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  rows.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  if (new URL(request.url).searchParams.get('format') === 'csv') {
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = ['email,plan,trucks,signed_up', ...rows.map(r => [r.email, r.planName, r.trucks ?? '', r.at].map(esc).join(','))].join('\n');
+    return new Response(csv, { headers: { 'Content-Type': 'text/csv;charset=UTF-8', 'Cache-Control': 'no-store, private',
+      'Content-Disposition': 'attachment; filename="carrieredge-notify-list.csv"' } });
+  }
+  const counts = {};
+  for (const r of rows) counts[r.planName] = (counts[r.planName] || 0) + 1;
+  return new Response(JSON.stringify({ total: rows.length, counts, rows }), { headers: NOSTORE });
 }

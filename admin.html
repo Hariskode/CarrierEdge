@@ -155,6 +155,11 @@ tfoot th,tfoot td{border-top:1px solid var(--action);border-bottom:none;font-wei
     </section>
   </div>
 
+  <section class="card">
+    <div class="hd"><h2>Notify-me list</h2><span class="muted">People waiting for plans that aren't open yet · <a href="/api/admin/notify?format=csv">Download CSV</a></span></div>
+    <div class="scroll" id="notify"></div>
+  </section>
+
   <p class="muted" id="foot">Counts only: no names, emails or load details are stored for this page. Your own visits are not counted.</p>
 </div>
 
@@ -338,6 +343,19 @@ function load(){
     .catch(function(e){ $('foot').textContent = 'Could not load numbers: ' + e.message; $('foot').className = 'muted err'; });
 }
 document.querySelectorAll('.pills button').forEach(function(b){ b.addEventListener('click', function(){ range = b.dataset.r; load(); }); });
+function loadNotify(){
+  fetch('/api/admin/notify', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    var box = clear('notify');
+    if (!d.rows || !d.rows.length) { box.appendChild(el('p', { class: 'empty', text: 'Nobody yet. Signups from the pricing page’s "Notify me" buttons show up here.' })); return; }
+    var summary = Object.keys(d.counts).map(function(k){ return k + ': ' + d.counts[k]; }).join(' · ');
+    box.appendChild(el('p', { class: 'empty', text: d.total + ' waiting · ' + summary }));
+    var head = el('tr', null, [['Email', 46], ['Plan', 24], ['Trucks', 12], ['Signed up', 18]].map(function(c, i){ return el('th', { scope: 'col', class: i >= 2 ? 'num' : '', style: 'width:' + c[1] + '%', text: c[0] }); }));
+    var body = d.rows.slice(0, 50).map(function(r){ return el('tr', null, [el('th', { scope: 'row', text: r.email }), el('td', { text: r.planName }),
+      el('td', { class: 'num', text: r.trucks == null ? '—' : String(r.trucks) }), el('td', { class: 'num', text: new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) })]); });
+    box.appendChild(el('table', null, [el('thead', null, [head]), el('tbody', null, body)]));
+  }).catch(function(){});
+}
+loadNotify();
 load();
 setInterval(function(){ if (!document.hidden) load(); }, 5 * 60 * 1000);
 })();
