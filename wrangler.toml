@@ -11,3 +11,9 @@ run_worker_first = true
 [[kv_namespaces]]
 binding = "CE_AUTH"
 id = "010fd72b1441465e88d5cafbd04ada3b"
+
+[[d1_databases]]
+binding = "STATS"
+database_name = "carrieredge-stats"
+database_id = "41ead18f-7fd8-4b3d-9576-7a09f4e2ba17"
+migrations_dir = "migrations"
