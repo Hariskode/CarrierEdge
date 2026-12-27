@@ -14,3 +14,7 @@ carrieredge-pl_55.html
 docs/**
 releases/**
 scripts/**
+worker.js
+wrangler.toml
+README.md
+.wranglerignore
