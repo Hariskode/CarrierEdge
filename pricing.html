@@ -380,6 +380,12 @@ footer { border-top: 1px solid var(--border-subtle); }
         .catch(function (e) { msg.className = 'msg err'; msg.textContent = e.message + '. Try again or email hello@carrieredge.io.'; btn.disabled = false; });
     });
   });
+  var want = (location.search.match(/[?&]notify=([a-z-]+)/) || [])[1];
+  if (want) {
+    if (want === 'oo-annual') { annual = true; paint(); }
+    var nb = document.querySelector('[data-open="' + want + '"]');
+    if (nb) { nb.click(); nb.closest('.card').scrollIntoView({ block: 'center' }); }
+  }
   if (/[?&]notified=1/.test(location.search)) {
     var p = (location.search.match(/[?&]plan=([a-z-]+)/) || [])[1];
     var f = p && document.querySelector('form.notify[data-plan="' + p + '"]');
