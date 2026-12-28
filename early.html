@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Early access to the CarrierEdge app</title>
+<meta name="description" content="One app for the whole load: check in, scan your paperwork, send it to your factor, track when you get paid. Coming soon. Get early access.">
+<link rel="canonical" href="https://carrieredge.io/early">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CarrierEdge">
+<meta property="og:url" content="https://carrieredge.io/early">
+<meta property="og:title" content="The CarrierEdge app — early access">
+<meta property="og:description" content="Check calls, lost PODs, chasing payments, guessing what you kept. One app to cross them off. Get early access.">
+<meta property="og:image" content="https://carrieredge.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@carrieredge">
+<meta name="twitter:image" content="https://carrieredge.io/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@200;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #080C14;
+  --bg-surface: #0D1220;
+  --bg-elevated: #131B2E;
+  --border-subtle: rgba(167, 177, 194, 0.14);
+  --brand-logo-blue: #3B7BF2;
+  --brand-action-blue: #2F6FE4;
+  --brand-action-hover: #255EC7;
+  --accent-tools-teal: #14B8A6;
+  --text-primary: #F3F6FC;
+  --text-secondary: #A7B1C2;
+  --text-muted: #7A8699;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: var(--text-secondary); text-decoration: none; }
+a:hover { color: var(--text-primary); }
+a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; color: var(--text-muted); font-weight: 600; }
+.btn { display: inline-block; border-radius: 999px; font-weight: 700; font-size: 16px; padding: 16px 24px; line-height: 1.2; text-align: center; }
+.btn-primary { background: var(--brand-action-blue); color: #FFFFFF; }
+.btn-primary:hover { background: var(--brand-action-hover); color: #FFFFFF; }
+.btn-teal-ghost { border: 1px solid rgba(20,184,166,0.45); color: var(--accent-tools-teal); font-weight: 700; padding: 14px 22px; }
+.btn-teal-ghost:hover { border-color: var(--accent-tools-teal); color: var(--accent-tools-teal); background: rgba(20,184,166,0.08); }
+
+/* Wordmark */
+.wm { display: inline-flex; align-items: flex-end; gap: calc(var(--s) * 0.34); font-family: Inter, system-ui, sans-serif; line-height: 1; --s: 17px; }
+.wm-slash { width: max(3px, calc(var(--s) * 0.17)); height: calc(var(--s) * 1.2); background: var(--brand-logo-blue); transform: skewX(-22deg); margin-bottom: calc(var(--s) * -0.18); border-radius: 1px; flex: none; }
+.wm-text { display: inline-flex; align-items: baseline; font-size: var(--s); }
+.wm-carrier { position: relative; font-weight: 200; letter-spacing: 0.24em; color: var(--text-secondary); }
+.wm-carrier::after { content: ''; position: absolute; left: 0; right: 0.24em; bottom: calc(var(--s) * -0.22); height: max(1.5px, calc(var(--s) * 0.05)); background: var(--brand-logo-blue); }
+.wm-edge { margin-left: calc(var(--s) * 0.14); font-weight: 800; letter-spacing: 0.16em; color: var(--brand-logo-blue); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
+.nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
+.nav-links a[aria-current="page"] { color: var(--text-primary); }
+.nav .btn { padding: 12px 18px; font-size: 15px; }
+
+.hero { text-align: center; padding-top: 64px; padding-bottom: 36px; }
+.hero h1 { margin: 16px auto 0; font-size: clamp(36px, 5.5vw, 56px); line-height: 1.05; font-weight: 800; letter-spacing: -0.025em; }
+.hero p { margin: 18px auto 0; font-size: 19px; line-height: 1.55; color: var(--text-secondary); max-width: 560px; }
+
+.plan { max-width: 600px; margin: 0 auto; background: var(--bg-surface); border: 1px solid rgba(59,123,242,0.5); border-radius: 20px; padding: 36px; }
+.plan-price { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 6px; }
+.plan-price .mono { font-size: 56px; line-height: 1; }
+.plan-price span:last-child { font-size: 18px; color: var(--text-secondary); }
+.plan-note { margin: 0; font-size: 15px; color: var(--text-secondary); line-height: 1.6; }
+.plan hr { border: 0; border-top: 1px solid var(--border-subtle); margin: 26px 0; }
+.plan ul { list-style: none; margin: 14px 0 28px; padding: 0; display: flex; flex-direction: column; gap: 11px; font-size: 15px; line-height: 1.5; }
+.plan li { display: flex; gap: 12px; align-items: flex-start; }
+.plan li svg { flex: none; margin-top: 2px; }
+.plan .btn { display: block; font-size: 17px; font-weight: 800; }
+.plan-sub { margin: 16px 0 0; font-size: 14px; color: var(--text-secondary); line-height: 1.6; text-align: center; }
+.plan-sub strong { color: var(--text-primary); font-weight: 600; }
+
+.faq { padding-top: 88px; padding-bottom: 40px; }
+.faq h2 { margin: 0 0 12px; font-size: 36px; font-weight: 800; letter-spacing: -0.015em; }
+.faq-row { display: flex; flex-wrap: wrap; gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--border-subtle); align-items: baseline; }
+.faq-row h3 { flex: 1 1 260px; margin: 0; font-size: 20px; font-weight: 700; line-height: 1.35; }
+.faq-row p { flex: 2 1 380px; margin: 0; font-size: 16px; line-height: 1.65; color: var(--text-secondary); }
+.faq-row p a { color: var(--brand-logo-blue); }
+.faq-row p a:hover { text-decoration: underline; }
+
+.tools { padding-top: 40px; padding-bottom: 88px; }
+.tools-card { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; background: var(--bg-surface); border: 1px solid rgba(20,184,166,0.4); border-radius: 18px; padding: 32px; }
+.tools-card h2 { margin: 6px 0 6px; font-size: 26px; font-weight: 800; }
+.tools-card p { margin: 0; font-size: 16px; color: var(--text-secondary); line-height: 1.55; }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; }
+.seg { display: flex; gap: 4px; background: var(--bg-surface); padding: 4px; border-radius: 999px; }
+.seg button { font: inherit; font-size: 14px; font-weight: 800; border: 0; border-radius: 999px; padding: 11px 20px; min-height: 44px; cursor: pointer; background: transparent; color: var(--text-secondary); }
+.seg button[aria-pressed="true"] { background: var(--brand-action-blue); color: #fff; }
+.stepper { display: flex; align-items: center; gap: 10px; background: var(--bg-surface); padding: 4px 6px 4px 18px; border-radius: 999px; }
+.stepper span.l { font-size: 14px; font-weight: 700; color: var(--text-secondary); }
+.stepper button { font: inherit; font-size: 20px; font-weight: 700; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg-elevated); color: var(--text-primary); cursor: pointer; }
+.stepper output { font-family: var(--mono); font-size: 18px; min-width: 32px; text-align: center; }
+.fitline { margin: 14px 0 0; font-size: 15px; color: var(--text-secondary); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: stretch; max-width: 1140px; }
+.card { background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.card.fits { border-color: var(--brand-action-blue); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
+.card h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; }
+.badge-fit { background: var(--brand-action-blue); color: #fff; }
+.badge-soon { background: rgba(245,166,35,0.14); color: #F5A623; }
+.card .trucks { font-size: 15px; font-weight: 700; color: var(--accent-tools-teal); }
+.price { display: flex; align-items: baseline; gap: 6px; }
+.price .mono { font-size: 44px; line-height: 1; }
+.price .per { font-size: 16px; color: var(--text-secondary); }
+.price-sub { font-size: 14px; color: var(--text-secondary); margin-top: 8px; min-height: 20px; }
+.card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4; flex-grow: 1; }
+.card li { display: flex; gap: 10px; } .card li svg { flex: none; margin-top: 1px; }
+.card .btn { display: block; width: 100%; font-size: 16px; font-weight: 800; padding: 16px; border: 0; cursor: pointer; font-family: inherit; }
+.btn-soon { background: transparent; color: var(--text-primary); border: 1px solid var(--brand-action-blue) !important; }
+.btn-soon:hover { background: rgba(47,111,228,0.12); color: var(--text-primary); }
+.fine { font-size: 13px; color: var(--text-muted); text-align: center; min-height: 18px; margin: 0; }
+.notify { display: flex; flex-direction: column; gap: 10px; }
+.card [hidden] { display: none !important; }
+.notify label { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+.notify .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.notify input[type=email] { flex: 1 1 180px; min-width: 0; min-height: 48px; background: var(--bg-canvas); border: 1px solid #1E273A; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 15px; color: var(--text-primary); }
+.notify input[type=email]:focus { outline: none; border-color: var(--brand-logo-blue); }
+.notify button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--brand-action-blue); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.notify .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.notify .msg { font-size: 14px; color: var(--accent-tools-teal); margin: 0; min-height: 20px; }
+.notify .msg.err { color: #F5A623; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 1140px; padding-top: 22px; }
+.fact { background: var(--bg-surface); border-radius: 18px; padding: 20px 22px; }
+.fact b { font-size: 16px; } .fact p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+.included { max-width: 1140px; padding-top: 72px; }
+.included h2 { margin: 0 0 18px; font-size: 30px; font-weight: 800; letter-spacing: -0.015em; }
+.included ul { margin: 0; padding: 26px 28px; list-style: none; background: var(--bg-surface); border-radius: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 13px 32px; font-size: 15px; line-height: 1.45; }
+.included li { display: flex; gap: 12px; } .included li svg { flex: none; margin-top: 2px; }
+.wide { max-width: 1188px; }
+
+.ea { max-width: 1060px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; padding-bottom: 72px; }
+.ea-form { flex: 1 1 420px; min-width: 0; background: var(--bg-surface); border: 1px solid var(--brand-action-blue); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 22px; }
+.ea-form h2 { margin: 0; font-size: 24px; font-weight: 800; }
+.fld { display: flex; flex-direction: column; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.fld > label, .fld legend { font-size: 14px; font-weight: 700; color: var(--text-secondary); padding: 0; margin-bottom: 10px; }
+.fld input[type=email], .fld input[type=number] { min-height: 50px; background: var(--bg-canvas); border: 1px solid #1E273A; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text-primary); }
+.fld input:focus { outline: none; border-color: var(--brand-logo-blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; }
+.chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #1E273A; background: var(--bg-canvas); font-size: 15px; font-weight: 700; color: var(--text-secondary); }
+.chips input:checked + span { border-color: var(--brand-action-blue); background: rgba(47,111,228,0.16); color: var(--text-primary); }
+.chips input:focus-visible + span { outline: 2px solid var(--brand-logo-blue); outline-offset: 2px; }
+.ea-form button[type=submit] { min-height: 54px; border: 0; border-radius: 999px; background: var(--brand-action-blue); color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.ea-form button[type=submit]:hover { background: var(--brand-action-hover); }
+.ea-form button[disabled] { opacity: .6; cursor: default; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.msg { margin: 0; font-size: 15px; min-height: 22px; color: var(--accent-tools-teal); }
+.msg.err { color: #F5A623; }
+.done { display: none; flex-direction: column; gap: 10px; }
+.ea-form.joined .done { display: flex; } .ea-form.joined .ask { display: none; }
+.ea-side { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.feat { background: var(--bg-surface); border-radius: 18px; padding: 20px 22px; }
+.feat b { font-size: 17px; } .feat p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+.strike { text-decoration: line-through; text-decoration-color: var(--brand-logo-blue); text-decoration-thickness: 3px; }
+
+footer { border-top: 1px solid var(--border-subtle); }
+.foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; padding-top: 32px; padding-bottom: 32px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+.foot .copy { color: var(--text-muted); }
+@media (max-width: 600px) { .plan { padding: 26px 22px; } .plan-price .mono { font-size: 44px; } }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a href="/" class="wm" aria-label="CarrierEdge home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">EDGE</span></span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="/#keep">Keep more</a>
+    <a href="/factoring">Free Factoring Tools</a>
+    <a href="/pricing">Pricing</a>
+    <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/5db7d7e0-9a66-4b0f-b6fe-ab38a0c41a6b" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow" style="color:var(--accent-tools-teal)">EARLY ACCESS · COMING SOON</div>
+    <h1>One app for the whole load.</h1>
+    <p><span class="strike">Check calls.</span> <span class="strike">Lost PODs.</span> <span class="strike">Chasing payments.</span> <span class="strike">Guessing what you kept.</span><br>A small group of carriers gets in first.</p>
+  </section>
+
+  <section class="wrap ea">
+    <form class="ea-form" id="ea" method="POST" action="/api/notify">
+      <div class="ask" style="display:flex;flex-direction:column;gap:22px">
+        <h2>Get early access</h2>
+        <div class="fld"><label for="ea-email">Email</label><input id="ea-email" type="email" name="email" required autocomplete="email" placeholder="you@yourcompany.com"></div>
+        <fieldset class="fld"><legend>I am</legend>
+          <div class="chips">
+            <label><input type="radio" name="role" value="owner-operator" checked><span>Owner-operator</span></label>
+            <label><input type="radio" name="role" value="fleet-owner"><span>Fleet owner</span></label>
+            <label><input type="radio" name="role" value="driver"><span>Driver</span></label>
+            <label><input type="radio" name="role" value="dispatcher"><span>Dispatcher</span></label>
+            <label><input type="radio" name="role" value="other"><span>Other</span></label>
+          </div>
+        </fieldset>
+        <div class="fld"><label for="ea-trucks">How many trucks?</label><input id="ea-trucks" type="number" name="trucks" min="1" max="999" inputmode="numeric" placeholder="1"></div>
+        <fieldset class="fld"><legend>What would you cross off first?</legend>
+          <div class="chips">
+            <label><input type="radio" name="pain" value="check-calls"><span>Check calls</span></label>
+            <label><input type="radio" name="pain" value="lost-pods"><span>Lost PODs</span></label>
+            <label><input type="radio" name="pain" value="chasing-payments"><span>Chasing payments</span></label>
+            <label><input type="radio" name="pain" value="guessing-profit"><span>Guessing what I kept</span></label>
+            <label><input type="radio" name="pain" value="other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <input type="hidden" name="plan" value="app">
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit">Get early access</button>
+        <p class="msg" role="status"></p>
+        <p style="margin:0;font-size:13px;color:var(--text-muted)">One email when your spot opens. Nothing else. <a href="/legal/privacy.html" style="color:var(--brand-logo-blue)">Privacy</a></p>
+      </div>
+      <div class="done" role="status">
+        <h2>You're on the list.</h2>
+        <p style="margin:0;font-size:16px;line-height:1.6;color:var(--text-secondary)">We'll email you when your spot opens. While you wait, see what your factor really costs with the <a href="/factoring" style="color:var(--brand-logo-blue)">free factoring tools</a>.</p>
+      </div>
+    </form>
+
+    <div class="ea-side" aria-label="What's coming">
+      <div class="feat"><b>Check in, check out</b><p>One big button for each stop. Brokers get updates without the calls.</p></div>
+      <div class="feat"><b>Scan your paperwork</b><p>Rate con, BOL and POD from your phone camera. It checks your POD is clear and signed before you leave the dock.</p></div>
+      <div class="feat"><b>Send it and get paid</b><p>The packet goes to your factor or broker in a tap, and you can see when the money is coming.</p></div>
+      <div class="feat"><b>Know what you kept</b><p>Every load's real profit after fuel, deadhead and factoring, on the same math as carrieredge.io.</p></div>
+      <div class="feat"><b>You decide what drivers see</b><p>Owners pick what each driver can see and do, rates included.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" class="wm" style="--s:15px" aria-label="CarrierEdge home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">EDGE</span></span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/factoring">Free Factoring Tools</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/legal/privacy.html">Privacy</a>
+      <a href="/legal/terms.html">Terms</a>
+      <a href="/legal/refund.html">Refund Policy</a>
+      <a href="mailto:hello@carrieredge.io">hello@carrieredge.io</a>
+    </nav>
+    <div class="copy">© 2026 CarrierEdge</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var f = document.getElementById('ea');
+  if (/[?&]joined=1/.test(location.search)) f.classList.add('joined');
+  if (/[?&]error=1/.test(location.search)) { var m0 = f.querySelector('.msg'); m0.className = 'msg err'; m0.textContent = 'That email didn\u2019t look right. Please try again.'; }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var msg = f.querySelector('.msg'), btn = f.querySelector('button[type=submit]');
+    var role = f.querySelector('input[name=role]:checked'), pain = f.querySelector('input[name=pain]:checked');
+    msg.className = 'msg'; msg.textContent = 'Saving…'; btn.disabled = true;
+    fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email: f.email.value, plan: 'app', company: f.company.value, trucks: f.trucks.value,
+        role: role ? role.value : '', pain: pain ? pain.value : '' }) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) { if (!x.ok) throw new Error(x.d && x.d.error || 'Could not save'); f.classList.add('joined'); })
+      .catch(function (e) { msg.className = 'msg err'; msg.textContent = e.message + '. Try again or email hello@carrieredge.io.'; btn.disabled = false; });
+  });
+})();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c027ef53-4be2-4c91-9761-4c3083caca1b"}'></script>
+<script src="/t.js" defer></script>
+</body>
+</html>
