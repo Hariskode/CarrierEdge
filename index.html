@@ -185,6 +185,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-logo-blue
 .price p { margin: 0 0 24px; font-size: 15px; color: var(--text-secondary); line-height: 1.55; }
 .price ul { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
 .price li { display: flex; gap: 10px; align-items: center; }
+.more-plans { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; }
+.mp-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+.mp-row b { color: var(--text-primary); }
+.mp-row .mono { color: var(--text-primary); }
+.soon { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #F5A623; background: rgba(245,166,35,0.14); padding: 3px 8px; border-radius: 999px; margin-left: 6px; text-transform: uppercase; }
+.btn-notify { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--brand-action-blue); color: var(--text-primary); font-weight: 800; font-size: 14px; }
+.btn-notify:hover { background: rgba(47,111,228,0.12); color: var(--text-primary); }
+.all-plans { font-size: 14px; font-weight: 700; color: var(--brand-logo-blue); }
 .founder { flex: 1.3 1 420px; min-width: 0; padding: 8px 4px; }
 .founder blockquote { margin: 14px 0 0; }
 .founder blockquote p { margin: 0 0 14px; font-size: 17px; line-height: 1.65; }
@@ -356,9 +364,9 @@ footer { border-top: 1px solid var(--border-subtle); }
 
   <section id="pricing" class="wrap bottom">
     <div class="card price">
-      <div class="eyebrow" style="color:var(--text-secondary)">ONE PLAN</div>
+      <div class="eyebrow" style="color:var(--text-secondary)">OWNER-OPERATOR · 1–4 TRUCKS</div>
       <div class="mono amt">$19.99<span>/mo</span></div>
-      <p>Everything included, for owner-operators running 1–4 trucks. Fleet plans coming soon. 7-day free trial, cancel anytime.</p>
+      <p>Every tool included. 7-day free trial, cancel anytime. Annual billing ($199/yr) coming soon.</p>
       <ul>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>P&amp;L tracker &amp; real cost per mile</li>
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Factoring decision engine</li>
@@ -368,6 +376,12 @@ footer { border-top: 1px solid var(--border-subtle); }
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B7BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Works offline, data stays on your device</li>
       </ul>
       <a href="/pricing" class="btn btn-primary">Start 7-Day Free Trial</a>
+      <div class="more-plans" aria-label="Fleet plans">
+        <div class="eyebrow">RUNNING MORE TRUCKS?</div>
+        <div class="mp-row"><div><b>Fleet</b> · 5–15 trucks<br><span class="mono">$59/mo</span> <span class="soon">Coming soon</span></div><a class="btn-notify" href="/pricing?notify=fleet">Notify me</a></div>
+        <div class="mp-row"><div><b>Fleet+</b> · 16+ trucks<br><span class="mono">Custom</span> <span class="soon">Coming soon</span></div><a class="btn-notify" href="/pricing?notify=fleet-plus">Notify me</a></div>
+        <a class="all-plans" href="/pricing">Compare all plans →</a>
+      </div>
     </div>
     <div class="founder">
       <div class="eyebrow">FROM THE FOUNDER</div>
@@ -377,7 +391,7 @@ footer { border-top: 1px solid var(--border-subtle); }
         <p>If something isn’t working for you or there’s a tool that would save you real money, email me directly. I read every message, and I’m building this with you.</p>
       </blockquote>
       <p class="sig">Haris Kafadarević, Founder · <a href="mailto:haris@carrieredge.io">haris@carrieredge.io</a></p>
-      <p class="respect">Software built on respect: your data stays on your device, it works offline, and there’s one price with no upsells.</p>
+      <p class="respect">Software built on respect: your data stays on your device, it works offline, and every tool comes in every plan, with no upsells.</p>
     </div>
   </section>
 </main>
