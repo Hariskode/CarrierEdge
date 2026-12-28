@@ -530,9 +530,16 @@ function extractLemonEmail(data) {
   );
 }
 
+// Access end date, only from a subscription object (never an order, invoice or license key,
+// whose dates are "now"). Adds a 3-day grace so a renewal that bills a little late never locks
+// a paying customer out before the subscription_updated event lands.
+const ACCESS_GRACE_MS = 3 * 86400000;
 function extractLemonExpiry(data) {
-  const attrs = data?.attributes || {};
-  return attrs.renews_at || attrs.ends_at || attrs.trial_ends_at || attrs.created_at || null;
+  if (data?.type !== 'subscriptions') return null;
+  const a = data.attributes || {};
+  const end = a.status === 'cancelled' ? (a.ends_at || a.renews_at) : (a.renews_at || a.trial_ends_at || a.ends_at);
+  const t = end ? Date.parse(end) : NaN;
+  return Number.isFinite(t) ? new Date(t + ACCESS_GRACE_MS).toISOString() : null;
 }
 
 async function handleLemonWebhook(request, env) {
@@ -581,7 +588,10 @@ async function handleLemonWebhook(request, env) {
       const raw = await env.CE_AUTH.get('user:' + email);
       if (raw) {
         const user = JSON.parse(raw);
-        if (eventName !== 'subscription_payment_failed') {
+        // Cancelled = still paid up until ends_at; expired = access ends now; payment failed = no change
+        if (eventName === 'subscription_cancelled') {
+          user.subExpiry = extractLemonExpiry(data) || new Date().toISOString();
+        } else if (eventName === 'subscription_expired') {
           user.subExpiry = new Date().toISOString();
         }
         user.lsStatus = eventName;
