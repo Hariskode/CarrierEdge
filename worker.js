@@ -1060,6 +1060,7 @@ function normPath(p) {
   if (p === '/pricing' || p === '/pricing.html') return '/pricing';
   if (p === '/factoring' || p === '/factoring-index.html') return '/factoring';
   if (p === '/app' || p === '/app.html') return '/app';
+  if (p === '/early' || p === '/early.html') return '/early';
   if (['/login', '/activate', '/set-password'].includes(p)) return p;
   if (/^\/legal\/[a-z-]+(\.html)?$/.test(p)) return p.replace(/\.html$/, '');
   return 'other';
@@ -1370,14 +1371,17 @@ async function handleGrowthPage(request, env) {
 
 // ── "Notify me" list for plans that aren't open yet (pricing page)
 //   KV CE_AUTH key notify:<plan>:<email> → { email, plan, trucks, at }. Emails only, for one launch email.
-const NOTIFY_PLANS = { 'oo-annual': 'Owner-Operator annual', fleet: 'Fleet', 'fleet-plus': 'Fleet+' };
+const NOTIFY_PLANS = { 'oo-annual': 'Owner-Operator annual', fleet: 'Fleet', 'fleet-plus': 'Fleet+', app: 'App early access' };
+const NOTIFY_ROLES = ['owner-operator', 'fleet-owner', 'driver', 'dispatcher', 'other'];
+const NOTIFY_PAINS = ['check-calls', 'lost-pods', 'chasing-payments', 'guessing-profit', 'other'];
 
 async function handleNotify(request, env, ctx) {
   const origin = new URL(request.url).origin;
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const reply = (status, body) => wantsJson
     ? new Response(JSON.stringify(body), { status, headers: NOSTORE })
-    : Response.redirect(`${origin}/pricing?${status < 300 ? 'notified=1&plan=' + encodeURIComponent(body.plan || '') : 'notify_error=1'}`, 303);
+    : Response.redirect(body.plan === 'app' ? `${origin}/early?${status < 300 ? 'joined=1' : 'error=1'}`
+        : `${origin}/pricing?${status < 300 ? 'notified=1&plan=' + encodeURIComponent(body.plan || '') : 'notify_error=1'}`, 303);
   const o = request.headers.get('Origin') || '';
   if (o && !/^https:\/\/(www\.)?carrieredge\.io$/.test(o) && !/^http:\/\/localhost(:\d+)?$/.test(o)) return reply(403, { error: 'Not allowed' });
   let b = {};
@@ -1389,12 +1393,14 @@ async function handleNotify(request, env, ctx) {
   const email = String(b.email || '').trim().toLowerCase();
   const plan = String(b.plan || '');
   if (b.company) return reply(200, { ok: true, plan }); // honeypot: pretend success
-  if (!NOTIFY_PLANS[plan]) return reply(400, { error: 'Unknown plan' });
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: 'Enter a valid email' });
+  if (!NOTIFY_PLANS[plan]) return reply(400, { error: 'Unknown plan', plan });
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: 'Enter a valid email', plan });
   const key = `notify:${plan}:${email}`;
   if (!(await env.CE_AUTH.get(key))) {
     const trucks = Math.max(0, Math.min(999, parseInt(b.trucks, 10) || 0)) || null;
-    await env.CE_AUTH.put(key, JSON.stringify({ email, plan, trucks, at: new Date().toISOString() }));
+    const role = NOTIFY_ROLES.includes(b.role) ? b.role : null;
+    const pain = NOTIFY_PAINS.includes(b.pain) ? b.pain : null;
+    await env.CE_AUTH.put(key, JSON.stringify({ email, plan, trucks, role, pain, at: new Date().toISOString() }));
     if (env.STATS) ctx.waitUntil(bumpCounts(env, [['event:notify', plan]]).catch(() => {}));
   }
   return reply(200, { ok: true, plan });
@@ -1415,7 +1421,7 @@ async function handleAdminNotify(request, env) {
   rows.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
   if (new URL(request.url).searchParams.get('format') === 'csv') {
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const csv = ['email,plan,trucks,signed_up', ...rows.map(r => [r.email, r.planName, r.trucks ?? '', r.at].map(esc).join(','))].join('\n');
+    const csv = ['email,plan,role,trucks,cross_off_first,signed_up', ...rows.map(r => [r.email, r.planName, r.role ?? '', r.trucks ?? '', r.pain ?? '', r.at].map(esc).join(','))].join('\n');
     return new Response(csv, { headers: { 'Content-Type': 'text/csv;charset=UTF-8', 'Cache-Control': 'no-store, private',
       'Content-Disposition': 'attachment; filename="carrieredge-notify-list.csv"' } });
   }

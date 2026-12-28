@@ -156,7 +156,7 @@ tfoot th,tfoot td{border-top:1px solid var(--action);border-bottom:none;font-wei
   </div>
 
   <section class="card">
-    <div class="hd"><h2>Notify-me list</h2><span class="muted">People waiting for plans that aren't open yet · <a href="/api/admin/notify?format=csv">Download CSV</a></span></div>
+    <div class="hd"><h2>Notify-me and early access list</h2><span class="muted">People waiting for plans and the app · <a href="/api/admin/notify?format=csv">Download CSV</a></span></div>
     <div class="scroll" id="notify"></div>
   </section>
 
@@ -192,7 +192,7 @@ var SRC = {
   x: ['X', '#A7B1C2'], reddit: ['Reddit', '#F5A623'], youtube: ['YouTube', '#E5484D'], linkedin: ['LinkedIn', '#3E63DD'],
   'other-search': ['Other search engines', '#8E7CF0'], 'ai-assistant': ['AI assistants', '#C084FC']
 };
-var PAGE = { '/': 'Home', '/factoring': 'Factoring calculator', '/pricing': 'Pricing', '/app': 'Member app', '/login': 'Login',
+var PAGE = { '/early': 'App early access', '/': 'Home', '/factoring': 'Factoring calculator', '/pricing': 'Pricing', '/app': 'Member app', '/login': 'Login',
   '/activate': 'Activate license', '/set-password': 'Set password', other: 'Other pages' };
 function srcName(k){ if (SRC[k]) return SRC[k][0]; if (k.indexOf('utm:') === 0) return 'Campaign: ' + k.slice(4); if (k.indexOf('ref:') === 0) return k.slice(4); return k; }
 var REF_COLORS = ['#F5A623', '#5BC0EB', '#9BC53D', '#FA7921', '#B07BAC', '#3A465E'];
@@ -343,15 +343,16 @@ function load(){
     .catch(function(e){ $('foot').textContent = 'Could not load numbers: ' + e.message; $('foot').className = 'muted err'; });
 }
 document.querySelectorAll('.pills button').forEach(function(b){ b.addEventListener('click', function(){ range = b.dataset.r; load(); }); });
+var PAIN = { 'check-calls': 'Check calls', 'lost-pods': 'Lost PODs', 'chasing-payments': 'Chasing payments', 'guessing-profit': 'Guessing what I kept', other: 'Something else' };
 function loadNotify(){
   fetch('/api/admin/notify', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
     var box = clear('notify');
     if (!d.rows || !d.rows.length) { box.appendChild(el('p', { class: 'empty', text: 'Nobody yet. Signups from the pricing page’s "Notify me" buttons show up here.' })); return; }
     var summary = Object.keys(d.counts).map(function(k){ return k + ': ' + d.counts[k]; }).join(' · ');
     box.appendChild(el('p', { class: 'empty', text: d.total + ' waiting · ' + summary }));
-    var head = el('tr', null, [['Email', 46], ['Plan', 24], ['Trucks', 12], ['Signed up', 18]].map(function(c, i){ return el('th', { scope: 'col', class: i >= 2 ? 'num' : '', style: 'width:' + c[1] + '%', text: c[0] }); }));
-    var body = d.rows.slice(0, 50).map(function(r){ return el('tr', null, [el('th', { scope: 'row', text: r.email }), el('td', { text: r.planName }),
-      el('td', { class: 'num', text: r.trucks == null ? '—' : String(r.trucks) }), el('td', { class: 'num', text: new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) })]); });
+    var head = el('tr', null, [['Email', 30], ['Plan', 18], ['Role', 14], ['Trucks', 8], ['Cross off first', 18], ['Signed up', 12]].map(function(c, i){ return el('th', { scope: 'col', class: (i === 3 || i === 5) ? 'num' : '', style: 'width:' + c[1] + '%', text: c[0] }); }));
+    var body = d.rows.slice(0, 50).map(function(r){ return el('tr', null, [el('th', { scope: 'row', text: r.email }), el('td', { text: r.planName }), el('td', { text: r.role ? r.role.replace('-', ' ') : '—' }),
+      el('td', { class: 'num', text: r.trucks == null ? '—' : String(r.trucks) }), el('td', { text: r.pain ? PAIN[r.pain] || r.pain : '—' }), el('td', { class: 'num', text: new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) })]); });
     box.appendChild(el('table', null, [el('thead', null, [head]), el('tbody', null, body)]));
   }).catch(function(){});
 }
