@@ -211,13 +211,18 @@ footer { border-top: 1px solid var(--border-subtle); }
 (function() {
   try {
     var req = indexedDB.open('carrieredge', 1);
+    // Same table the app creates. Without it, a first visit here leaves an empty database the app can't use.
+    req.onupgradeneeded = function(e) { e.target.result.createObjectStore('kv'); };
     req.onsuccess = function(e) {
       try {
-        var tx = e.target.result.transaction('kv', 'readonly');
+        var db = e.target.result;
+        db.onversionchange = function() { db.close(); };
+        var tx = db.transaction('kv', 'readonly');
+        tx.oncomplete = function() { db.close(); };
         tx.objectStore('kv').get('ce_license').onsuccess = function(ev) {
           var lic = ev.target.result;
           if (lic && lic.status === 'active' && lic.checkedAt && Date.now() - lic.checkedAt < 86400000) {
-            window.location.replace('/pricing');
+            window.location.replace('/app');
           }
         };
       } catch(_) {}
