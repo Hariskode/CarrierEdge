@@ -1,7 +1,7 @@
 // CarrierEdge Service Worker
 // Cache-first for the app shell; network-first for external resources.
 // Version bump here forces old caches to evict on next visit.
-const CACHE = 'carrieredge-v20';
+const CACHE = 'carrieredge-v21';
 
 const SHELL = [
   './index.html',
@@ -32,7 +32,18 @@ self.addEventListener('fetch', e => {
   // Never cache API routes — always hit the Worker directly.
   if (url.pathname.startsWith('/api/')) return;
 
-  // Cache-first for the shell; stale-while-revalidate keeps it fresh.
+  // Pages: network-first so a deploy shows on the next load; cache only when offline.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+        return res;
+      }).catch(() => caches.match(e.request).then(c => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Other files: cache-first; stale-while-revalidate keeps them fresh.
   e.respondWith(
     caches.match(e.request).then(cached => {
       const network = fetch(e.request).then(res => {

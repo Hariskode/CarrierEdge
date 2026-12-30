@@ -1,6 +1,12 @@
 name = "carrieredge"
 compatibility_date = "2025-06-01"
 main = "worker.js"
+routes = [
+  { pattern = "carrieredge.io", custom_domain = true },
+  { pattern = "www.carrieredge.io", custom_domain = true },
+  { pattern = "carrierplus.io", custom_domain = true },
+  { pattern = "www.carrierplus.io", custom_domain = true },
+]
 
 [assets]
 directory = "."
@@ -17,3 +23,4 @@ binding = "STATS"
 database_name = "carrieredge-stats"
 database_id = "41ead18f-7fd8-4b3d-9576-7a09f4e2ba17"
 migrations_dir = "migrations"
+
