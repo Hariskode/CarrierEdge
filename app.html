@@ -2959,7 +2959,7 @@ body { background:var(--layout-bg,var(--bg)); }
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇ Export Backup</button>
               <button class="btn btn-ghost btn-sm" onclick="document.getElementById('ce-backup-file').click()">⬆ Import Backup</button>
-              <input type="file" id="ce-backup-file" accept=".carrieredge,.json" style="display:none" onchange="importBackup(this)">
+              <input type="file" id="ce-backup-file" accept=".carrierplus,.carrieredge,.json" style="display:none" onchange="importBackup(this)">
             </div>
             <div id="backup-counts-line" style="font-size:11px;color:var(--text3);margin-top:10px">—</div>
           </div>
@@ -4729,7 +4729,7 @@ function importBackup(input) {
   reader.onload = e => {
     try {
       const backup = JSON.parse(e.target.result);
-      if (backup.app !== 'CarrierEdge' || !backup.data) {
+      if (!['CarrierPlus', 'CarrierEdge'].includes(backup.app) || !backup.data) {
         showToast('⚠️ Not a valid CarrierEdge backup file.'); return;
       }
       const counts = backup.record_counts || {};
