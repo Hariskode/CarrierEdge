@@ -3,6 +3,11 @@ export default {
     const url  = new URL(request.url);
     const path = url.pathname;
 
+    // Every other host we own (carrierplus.io, www.*) goes to carrieredge.io.
+    if (url.hostname !== 'carrieredge.io' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
+      return Response.redirect(`https://carrieredge.io${path}${url.search}`, 301);
+    }
+
     // ── First-party counter + growth stats (see "Growth stats" below) ──
     if (path === '/api/t' && request.method === 'POST') return handleTrack(request, env, ctx);
     if (path === '/api/stats-feed')       return handleStatsFeed(request, env);
