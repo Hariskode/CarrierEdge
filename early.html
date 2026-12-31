@@ -65,6 +65,8 @@ a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
 .nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
+.nav-links a.nav-tools { background: rgba(46,125,91,0.18); border: 1.5px solid #3FA47A; color: #6FD3A6; font-weight: 700; padding: 9px 17px; border-radius: 999px; white-space: nowrap; }
+.nav-links a.nav-tools:hover { background: rgba(46,125,91,0.30); color: #8FE3BC; }
 .nav-links a[aria-current="page"] { color: var(--text-primary); }
 .nav .btn { padding: 12px 18px; font-size: 15px; }
 
@@ -184,7 +186,7 @@ footer { border-top: 1px solid var(--border-subtle); }
   <a href="/" class="wm" aria-label="CarrierPlus home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">PLUS</span></span></a>
   <nav class="nav-links" aria-label="Main">
     <a href="/#keep">Keep more</a>
-    <a href="/factoring">Free Factoring Tools</a>
+    <a class="nav-tools" href="/factoring">Free Factoring Tools</a>
     <a href="/pricing">Pricing</a>
     <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/46442cdd-86b1-49e3-8d05-6dfd24905221" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
   </nav>
