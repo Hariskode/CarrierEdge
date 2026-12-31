@@ -1,7 +1,7 @@
 // CarrierPlus Service Worker
 // Cache-first for the app shell; network-first for external resources.
 // Version bump here forces old caches to evict on next visit.
-const CACHE = 'carrieredge-v22';
+const CACHE = 'carrieredge-v23';
 
 const SHELL = [
   './index.html',
@@ -11,7 +11,8 @@ const SHELL = [
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())
+    // One file per add: a page that redirects to another domain is skipped, not fatal.
+    caches.open(CACHE).then(c => Promise.allSettled(SHELL.map(u => c.add(u)))).then(() => self.skipWaiting())
   );
 });
 

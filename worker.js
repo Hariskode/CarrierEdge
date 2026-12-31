@@ -1,12 +1,28 @@
+// Paths carrieredge.io keeps serving itself (see the host check at the top of fetch).
+// /api/* also stays on every host (LemonSqueezy webhook, Studio stats feed, app calls).
+const APP_STAYS = /^\/(app|app\.html|login|activate|set-password|sw\.js|manifest\.json|icons\/.*)$/;
+
 export default {
   async fetch(request, env, ctx) {
     const url  = new URL(request.url);
     const path = url.pathname;
 
-    // carrierplus.io is the main address; carrieredge.io and www.* jump to it.
-    // /api/ stays on every host so the LemonSqueezy webhook and the Studio stats feed keep working.
+    // carrierplus.io is the main address. Member data lives in IndexedDB on the
+    // carrieredge.io origin, so the app and its sign-in pages stay served there
+    // until a tested "move my data" step exists (rename handoff, Stage 7).
+    // Everything else jumps to carrierplus.io with a 302 (browsers remember a 301).
     if (url.hostname !== 'carrierplus.io' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1' && !path.startsWith('/api/')) {
-      return Response.redirect(`https://carrierplus.io${path}${url.search}`, 301);
+      if (APP_STAYS.test(path)) {
+        // www.* hosts send the app and sign-in pages to carrieredge.io, where member data lives.
+        if (url.hostname !== 'carrieredge.io') {
+          return new Response(null, { status: 302, headers: { Location: `https://carrieredge.io${path}${url.search}`, 'Cache-Control': 'no-store' } });
+        }
+      } else {
+        if (path === '/' && url.hostname === 'carrieredge.io' && await getSession(request, env)) {
+          return new Response(null, { status: 302, headers: { Location: 'https://carrieredge.io/app', 'Cache-Control': 'no-store, private' } });
+        }
+        return new Response(null, { status: 302, headers: { Location: `https://carrierplus.io${path}${url.search}`, 'Cache-Control': 'no-store' } });
+      }
     }
 
     // ── First-party counter + growth stats (see "Growth stats" below) ──
