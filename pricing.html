@@ -65,6 +65,8 @@ a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
 .nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
+.nav-links a.nav-tools { background: rgba(46,125,91,0.18); border: 1.5px solid #3FA47A; color: #6FD3A6; font-weight: 700; padding: 9px 17px; border-radius: 999px; white-space: nowrap; }
+.nav-links a.nav-tools:hover { background: rgba(46,125,91,0.30); color: #8FE3BC; }
 .nav-links a[aria-current="page"] { color: var(--text-primary); }
 .nav .btn { padding: 12px 18px; font-size: 15px; }
 
@@ -108,13 +110,16 @@ a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px
 .stepper output { font-family: var(--mono); font-size: 18px; min-width: 32px; text-align: center; }
 .fitline { margin: 14px 0 0; font-size: 15px; color: var(--text-secondary); }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; align-items: stretch; max-width: 1140px; }
-.card { background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.card { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 22px; padding: 0 28px 28px; display: flex; flex-direction: column; gap: 16px; }
 .card.fits { border-color: var(--brand-action-blue); }
-.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
+.card-top { display: flex; align-items: center; min-height: 26px; }
 .card h2 { margin: 0; font-size: 22px; font-weight: 800; }
-.badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; }
+/* Banner across the top of the card. Every card keeps the row so plan names line up. */
+.badge { margin: 0 -28px 6px; padding: 8px 28px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-align: center; white-space: nowrap; }
 .badge-fit { background: var(--brand-action-blue); color: #fff; }
 .badge-soon { background: rgba(245,166,35,0.14); color: #F5A623; }
+.badge-none { visibility: hidden; }
+@media (max-width: 640px) { .badge-none { display: none; } }
 .card .trucks { font-size: 15px; font-weight: 700; color: var(--accent-tools-teal); }
 .price { display: flex; align-items: baseline; gap: 6px; }
 .price .mono { font-size: 44px; line-height: 1; }
@@ -158,7 +163,7 @@ footer { border-top: 1px solid var(--border-subtle); }
   <a href="/" class="wm" aria-label="CarrierPlus home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">PLUS</span></span></a>
   <nav class="nav-links" aria-label="Main">
     <a href="/#keep">Keep more</a>
-    <a href="/factoring">Free Factoring Tools</a>
+    <a class="nav-tools" href="/factoring">Free Factoring Tools</a>
     <a href="/pricing" aria-current="page">Pricing</a>
     <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/46442cdd-86b1-49e3-8d05-6dfd24905221" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
   </nav>
@@ -186,7 +191,8 @@ footer { border-top: 1px solid var(--border-subtle); }
 
   <section class="wrap plans" aria-label="Plans">
     <div class="card fits" data-plan="oo">
-      <div class="card-top"><h2>Owner-Operator</h2><span class="badge badge-fit">FITS YOUR FLEET</span></div>
+      <div class="badge badge-fit">FITS YOUR FLEET</div>
+      <div class="card-top"><h2>Owner-Operator</h2></div>
       <div class="trucks">1–4 trucks</div>
       <div>
         <div class="price"><span class="mono" data-m="$19.99" data-a="$199">$19.99</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
@@ -208,7 +214,8 @@ footer { border-top: 1px solid var(--border-subtle); }
     </div>
 
     <div class="card" data-plan="fleet">
-      <div class="card-top"><h2>Fleet</h2><span class="badge badge-fit" hidden></span></div>
+      <div class="badge badge-none" aria-hidden="true">&nbsp;</div>
+      <div class="card-top"><h2>Fleet</h2></div>
       <div class="trucks">5–15 trucks</div>
       <div>
         <div class="price"><span class="mono" data-m="$59" data-a="$590">$59</span><span class="per" data-m="/mo" data-a="/yr">/mo</span></div>
@@ -231,7 +238,8 @@ footer { border-top: 1px solid var(--border-subtle); }
     </div>
 
     <div class="card" data-plan="plus">
-      <div class="card-top"><h2>Fleet+</h2><span class="badge badge-soon">COMING SOON</span></div>
+      <div class="badge badge-soon">COMING SOON</div>
+      <div class="card-top"><h2>Fleet+</h2></div>
       <div class="trucks">16+ trucks</div>
       <div>
         <div class="price"><span class="mono">Custom</span></div>
@@ -334,11 +342,11 @@ footer { border-top: 1px solid var(--border-subtle); }
     $$('.card').forEach(function (c) {
       var on = c.dataset.plan === fit;
       c.classList.toggle('fits', on);
-      var top = c.querySelector('.card-top'), badge = top.querySelector('.badge');
+      var badge = c.querySelector('.badge');
       var soon = c.dataset.plan === 'plus';
-      badge.className = 'badge ' + (on ? 'badge-fit' : soon ? 'badge-soon' : 'badge-fit');
-      badge.textContent = on ? 'FITS YOUR FLEET' : soon ? 'COMING SOON' : '';
-      badge.hidden = !on && !soon;
+      badge.className = 'badge ' + (on ? 'badge-fit' : soon ? 'badge-soon' : 'badge-none');
+      badge.textContent = on ? 'FITS YOUR FLEET' : soon ? 'COMING SOON' : '\u00a0';
+      if (on || soon) badge.removeAttribute('aria-hidden'); else badge.setAttribute('aria-hidden', 'true');
     });
     document.getElementById('trucks').textContent = trucks >= 30 ? '30+' : trucks;
     document.getElementById('fitline').textContent = (trucks === 1 ? '1 truck' : (trucks >= 30 ? '30+' : trucks) + ' trucks') + ' → ' + names[fit] +
