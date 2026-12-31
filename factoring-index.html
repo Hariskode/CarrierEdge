@@ -325,6 +325,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
   </div>
   <div class="header-cta">
     <a href="/" class="header-link">Home</a>
+    <a href="/find" class="header-link">Find a Factor</a>
     <a href="/pricing" class="header-link">Pricing</a>
     <span class="free-badge">Free · No Signup</span>
     <a href="/pricing" class="btn-upgrade">Upgrade to CarrierPlus Full Suite →</a>
@@ -1729,5 +1730,12 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c027ef53-4be2-4c91-9761-4c3083caca1b"}'></script>
 <script src="/t.js" defer></script>
+<script>
+// Open a tab from the link, e.g. /factoring?tab=allin (used by the Find a Factor page)
+(function () {
+  var t = new URLSearchParams(location.search).get('tab');
+  if (t && /^[a-z-]+$/.test(t) && document.getElementById('tab-' + t) && typeof switchTabById === 'function') switchTabById(t);
+})();
+</script>
 </body>
 </html>
