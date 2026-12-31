@@ -3,9 +3,10 @@ export default {
     const url  = new URL(request.url);
     const path = url.pathname;
 
-    // Every other host we own (carrierplus.io, www.*) goes to carrieredge.io.
-    if (url.hostname !== 'carrieredge.io' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
-      return Response.redirect(`https://carrieredge.io${path}${url.search}`, 301);
+    // carrierplus.io is the main address; carrieredge.io and www.* jump to it.
+    // /api/ stays on every host so the LemonSqueezy webhook and the Studio stats feed keep working.
+    if (url.hostname !== 'carrierplus.io' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1' && !path.startsWith('/api/')) {
+      return Response.redirect(`https://carrierplus.io${path}${url.search}`, 301);
     }
 
     // ── First-party counter + growth stats (see "Growth stats" below) ──
@@ -176,7 +177,7 @@ async function handleLoginPage(request, env) {
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CarrierEdge — Sign In</title>
+<title>CarrierPlus — Sign In</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#080c14;color:#c8d4e8;font-family:'Space Grotesk',system-ui,sans-serif;
@@ -218,7 +219,7 @@ async function handleLoginPage(request, env) {
     <div class="fg"><label>Password</label><input type="password" name="password" required placeholder="••••••••"></div>
     <button class="btn" type="submit">Sign In</button>
   </form>
-  <div class="footer">CarrierEdge is a subscription service.<br>Paid but no login yet? <a href="/activate" style="color:#22d47a">Activate your license</a></div>
+  <div class="footer">CarrierPlus is a subscription service.<br>Paid but no login yet? <a href="/activate" style="color:#22d47a">Activate your license</a></div>
 </div>
 </body></html>`;
   return new Response(html, { headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
@@ -299,7 +300,7 @@ async function handleAdminPage(request, env) {
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CarrierEdge — Admin</title>
+<title>CarrierPlus — Admin</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#080c14;color:#c8d4e8;font-family:'Space Grotesk',system-ui,sans-serif;padding:32px 24px}
@@ -331,7 +332,7 @@ async function handleAdminPage(request, env) {
 </head>
 <body>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-  <h1>CarrierEdge Admin</h1>
+  <h1>CarrierPlus Admin</h1>
   <a class="logout" href="/api/auth/logout">Sign out</a>
 </div>
 <div class="sub">Subscriber management · Signed in as ${owner.email}</div>
@@ -447,7 +448,7 @@ function authPageShell(title, bodyInner) {
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CarrierEdge — ${title}</title>
+<title>CarrierPlus — ${title}</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#080c14;color:#c8d4e8;font-family:'Space Grotesk',system-ui,sans-serif;
@@ -695,14 +696,14 @@ async function handleSetPasswordPage(request, env) {
   const safeEmail = email.replace(/[^a-zA-Z0-9@._+-]/g, '');
   const body = `
   <h1>Set your password</h1>
-  <p class="sub">Create a password to sign in to CarrierEdge. This link expires in 24 hours.</p>
+  <p class="sub">Create a password to sign in to CarrierPlus. This link expires in 24 hours.</p>
   ${error === 'invalid' ? `<div class="error">Invalid or expired link. <a href="/activate">Activate again</a>.</div>` : ''}
   ${error === 'weak' ? `<div class="error">Password must be at least 8 characters.</div>` : ''}
   <form method="POST" action="/api/auth/set-password">
     <input type="hidden" name="token" value="${safeToken}">
     <div class="fg"><label>Email</label><input type="email" name="email" required value="${safeEmail}" placeholder="you@example.com"></div>
     <div class="fg"><label>New password</label><input type="password" name="password" required minlength="8" placeholder="At least 8 characters" autofocus></div>
-    <button class="btn" type="submit">Save & enter CarrierEdge →</button>
+    <button class="btn" type="submit">Save & enter CarrierPlus →</button>
   </form>
   <div class="footer"><a href="/login">Back to sign in</a></div>`;
   return new Response(authPageShell('Set password', body), { headers: { 'Content-Type': 'text/html;charset=UTF-8' } });
@@ -1060,7 +1061,7 @@ async function callCarrier411(mcNumber, env) {
 //     STATS_KEY              — bearer key for /api/stats-feed (Studio: Telegram + Tape)
 //     LEMONSQUEEZY_API_KEY   — read-only use: subscriptions, variants, invoices
 //     GSC_SA_KEY             — Google service-account JSON with Search Console read access
-//   Var GSC_SITE (optional)  — Search Console property, default sc-domain:carrieredge.io
+//   Var GSC_SITE (optional)  — Search Console property, default sc-domain:carrierplus.io
 // ══════════════════════════════════════════════════════════════════════════════
 const TZ_OFFSET_MS = 7 * 3600e3; // America/Phoenix, UTC-7 all year
 const dayKey = (ms) => new Date(ms - TZ_OFFSET_MS).toISOString().slice(0, 10);
@@ -1091,7 +1092,7 @@ function classifySource(referrer, utm) {
   let host = '';
   try { host = new URL(referrer).hostname.replace(/^www\./, ''); } catch { return 'direct'; }
   if (!host) return 'direct';
-  if (/(^|\.)carrieredge\.io$/.test(host)) return 'direct';
+  if (/(^|\.)carrier(edge|plus)\.io$/.test(host)) return 'direct';
   if (/(^|\.)google\./.test(host)) return 'google';
   if (/bing\.com|duckduckgo\.com|yahoo\.|ecosia\.org|search\.brave\.com/.test(host)) return 'other-search';
   if (/facebook\.com|fb\.com|fb\.me|messenger\.com|instagram\.com/.test(host)) return 'facebook';
@@ -1116,7 +1117,7 @@ async function handleTrack(request, env, ctx) {
   const done = new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
   if (!env.STATS) return done;
   const origin = request.headers.get('Origin') || '';
-  if (origin && !/^https:\/\/(www\.)?carrieredge\.io$/.test(origin)) return done;
+  if (origin && !/^https:\/\/(www\.)?carrier(edge|plus)\.io$/.test(origin)) return done;
   const ua = request.headers.get('User-Agent') || '';
   if (!ua || /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit/i.test(ua)) return done;
   const raw = await request.text();
@@ -1332,7 +1333,7 @@ async function googleStats(env, rb) {
   try {
     return await cached(`gsc-v1-${rb.from}-${rb.to}`, 6 * 3600, async () => {
       const { token } = await googleToken(env);
-      const site = encodeURIComponent(env.GSC_SITE || 'sc-domain:carrieredge.io');
+      const site = encodeURIComponent(env.GSC_SITE || 'sc-domain:carrierplus.io');
       const call = (body) => fetch(`https://www.googleapis.com/webmasters/v3/sites/${site}/searchAnalytics/query`, {
         method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ startDate: rb.from, endDate: rb.to, dataState: 'all', ...body }) }).then(async r => {
@@ -1398,7 +1399,7 @@ async function handleNotify(request, env, ctx) {
     : Response.redirect(body.plan === 'app' ? `${origin}/early?${status < 300 ? 'joined=1' : 'error=1'}`
         : `${origin}/pricing?${status < 300 ? 'notified=1&plan=' + encodeURIComponent(body.plan || '') : 'notify_error=1'}`, 303);
   const o = request.headers.get('Origin') || '';
-  if (o && !/^https:\/\/(www\.)?carrieredge\.io$/.test(o) && !/^http:\/\/localhost(:\d+)?$/.test(o)) return reply(403, { error: 'Not allowed' });
+  if (o && !/^https:\/\/(www\.)?carrier(edge|plus)\.io$/.test(o) && !/^http:\/\/localhost(:\d+)?$/.test(o)) return reply(403, { error: 'Not allowed' });
   let b = {};
   try {
     const ct = request.headers.get('Content-Type') || '';
@@ -1438,7 +1439,7 @@ async function handleAdminNotify(request, env) {
     const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csv = ['email,plan,role,trucks,cross_off_first,signed_up', ...rows.map(r => [r.email, r.planName, r.role ?? '', r.trucks ?? '', r.pain ?? '', r.at].map(esc).join(','))].join('\n');
     return new Response(csv, { headers: { 'Content-Type': 'text/csv;charset=UTF-8', 'Cache-Control': 'no-store, private',
-      'Content-Disposition': 'attachment; filename="carrieredge-notify-list.csv"' } });
+      'Content-Disposition': 'attachment; filename="carrierplus-notify-list.csv"' } });
   }
   const counts = {};
   for (const r of rows) counts[r.planName] = (counts[r.planName] || 0) + 1;

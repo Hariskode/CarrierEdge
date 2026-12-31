@@ -1,4 +1,4 @@
-// CarrierEdge first-party counter. Counts only: no cookies, no IDs, no form values.
+// CarrierPlus first-party counter. Counts only: no cookies, no IDs, no form values.
 // Sends page arrivals and a few tool events to /api/t, which adds 1 to daily totals.
 (function () {
   'use strict';

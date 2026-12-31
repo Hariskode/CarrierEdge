@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>CarrierEdge — Owner dashboard</title>
+<title>CarrierPlus — Owner dashboard</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@ tfoot th,tfoot td{border-top:1px solid var(--action);border-bottom:none;font-wei
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <a class="wm" href="/" aria-label="CarrierEdge home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">EDGE</span></span></a>
+      <a class="wm" href="/" aria-label="CarrierPlus home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">PLUS</span></span></a>
       <span class="label">Owner dashboard</span>
     </div>
     <div class="pills" role="group" aria-label="Date range">
@@ -203,7 +203,7 @@ function renderSetup(d){
   if (!d.site.connected) notes.push(['Site counter', 'not connected: the STATS database binding is missing.']);
   if (!d.subs.connected) notes.push(['Signups and MRR', 'connect LemonSqueezy: in LemonSqueezy go to Settings → API, create a key, then run ', 'npx wrangler secret put LEMONSQUEEZY_API_KEY', ' from ~/CarrierEdge.']);
   else if (d.subs.error) notes.push(['LemonSqueezy', 'error: ' + d.subs.error]);
-  if (!d.google.connected) notes.push(['Google searches', 'connect Search Console: see the steps in the CarrierEdge README section "Growth dashboard".']);
+  if (!d.google.connected) notes.push(['Google searches', 'connect Search Console: see the steps in the CarrierPlus README section "Growth dashboard".']);
   else if (d.google.error) notes.push(['Search Console', 'error: ' + d.google.error]);
   notes.forEach(function(n){
     var p = el('div', { class: 'setup' }, [el('b', { text: n[0] + ' ' }), n[1]]);
@@ -297,7 +297,7 @@ function render(d){
     if (foot) tbl.appendChild(el('tfoot', null, [el('tr', null, foot.map(function(v, i){ return i === 0 ? el('th', { scope: 'row', text: v }) : el('td', { class: 'num', text: v }); }))]));
     box.appendChild(tbl);
   }
-  if (!g.connected) table('gsc', [], [], 'Not connected yet. Once Search Console is linked, the searches that showed carrieredge.io appear here.');
+  if (!g.connected) table('gsc', [], [], 'Not connected yet. Once Search Console is linked, the searches that showed carrierplus.io appear here.');
   else if (g.error) table('gsc', [], [], 'Search Console error: ' + g.error);
   else table('gsc', [['Search', 0, 52], ['Shown', 1, 16], ['Clicked', 1, 16], ['Rank', 1, 16]],
     (g.queries || []).map(function(q){ return [q.q, fmt(q.impressions), fmt(q.clicks), (Math.round(q.position * 10) / 10).toFixed(1)]; }),

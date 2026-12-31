@@ -1,6 +1,6 @@
 {
-  "name": "CarrierEdge",
-  "short_name": "CarrierEdge",
+  "name": "CarrierPlus",
+  "short_name": "CarrierPlus",
   "description": "The Owner-Operator Operating System — P&L, factoring, FMCSA, fleet, and AI advisor for independent truckers.",
   "start_url": "./app.html",
   "display": "standalone",

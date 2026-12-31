@@ -1,7 +1,7 @@
-// CarrierEdge Service Worker
+// CarrierPlus Service Worker
 // Cache-first for the app shell; network-first for external resources.
 // Version bump here forces old caches to evict on next visit.
-const CACHE = 'carrieredge-v21';
+const CACHE = 'carrieredge-v22';
 
 const SHELL = [
   './index.html',
