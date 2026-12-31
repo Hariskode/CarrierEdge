@@ -47,7 +47,7 @@
 }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { font-size:14px; scroll-behavior:smooth; }
+html { font-size:16px; scroll-behavior:smooth; }
 body { font-family:var(--font); background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
 a { color:var(--blue); text-decoration:none; }
 ::-webkit-scrollbar { width:4px; height:4px; }
@@ -69,14 +69,14 @@ a { color:var(--blue); text-decoration:none; }
   z-index:100;
 }
 .logo-lockup { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-.logo-sub  { font-size:11px; color:var(--text3); letter-spacing:.12em; text-transform:uppercase; font-weight:600; padding-left:16px; border-left:1px solid var(--border2); }
+.logo-sub  { font-size:13px; color:var(--text3); letter-spacing:.12em; text-transform:uppercase; font-weight:600; padding-left:16px; border-left:1px solid var(--border2); }
 .wm { display:inline-flex; align-items:flex-end; gap:calc(var(--s) * 0.34); font-family:Inter, system-ui, sans-serif; line-height:1; --s:16px; }
 .wm-slash { width:max(3px, calc(var(--s) * 0.17)); height:calc(var(--s) * 1.2); background:var(--blue); transform:skewX(-22deg); margin-bottom:calc(var(--s) * -0.18); border-radius:1px; flex:none; }
 .wm-text { display:inline-flex; align-items:baseline; font-size:var(--s); }
 .wm-carrier { position:relative; font-weight:200; letter-spacing:0.24em; color:var(--text2); }
 .wm-carrier::after { content:''; position:absolute; left:0; right:0.24em; bottom:calc(var(--s) * -0.22); height:max(1.5px, calc(var(--s) * 0.05)); background:var(--blue); }
 .wm-edge { margin-left:calc(var(--s) * 0.14); font-weight:800; letter-spacing:0.16em; color:var(--blue); }
-.header-link { font-size:13px; font-weight:600; color:var(--text2); }
+.header-link { font-size:15px; font-weight:600; color:var(--text2); }
 .header-link:hover { color:var(--text); }
 a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
 .header-cta {
@@ -88,7 +88,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
   background:var(--action);
   color:#fff;
   font-family:var(--font);
-  font-size:13px; font-weight:800;
+  font-size:15px; font-weight:800;
   border:none; border-radius:999px;
   cursor:pointer; text-decoration:none;
   letter-spacing:.2px;
@@ -96,7 +96,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
 }
 .btn-upgrade:hover { background:var(--action-hover); }
 .free-badge {
-  font-size:10px; font-weight:700;
+  font-size:12px; font-weight:700;
   padding:3px 10px;
   background:rgba(34,212,122,.1);
   border:1px solid rgba(34,212,122,.25);
@@ -117,7 +117,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
   padding:12px 16px;
   border:none; background:transparent;
   color:var(--text3);
-  font-family:var(--font); font-size:12px; font-weight:700;
+  font-family:var(--font); font-size:14px; font-weight:700;
   cursor:pointer;
   border-bottom:2px solid transparent;
   white-space:nowrap;
@@ -132,10 +132,10 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
 /* ── SECTION HEADING ── */
 .section-head { margin-bottom:20px; }
 .section-title {
-  font-size:18px; font-weight:800; letter-spacing:-.3px;
+  font-size:24px; font-weight:800; letter-spacing:-.3px;
   margin-bottom:4px;
 }
-.section-sub { font-size:12px; color:var(--text2); line-height:1.6; }
+.section-sub { font-size:14px; color:var(--text2); line-height:1.6; }
 
 /* ── CARDS ── */
 .card {
@@ -145,20 +145,20 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
   padding:20px 22px;
   margin-bottom:18px;
 }
-.card-title { font-size:14px; font-weight:800; letter-spacing:-.2px; }
+.card-title { font-size:16px; font-weight:800; letter-spacing:-.2px; }
 .card-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
 
 /* ── FORM ── */
 .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:12px; margin-bottom:14px; }
 .fg { display:flex; flex-direction:column; gap:5px; }
-.fg label { font-size:10px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:.6px; }
+.fg label { font-size:12px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:.6px; }
 .fi {
   padding:9px 11px;
   background:var(--bg3);
   border:1px solid var(--border2);
   border-radius:8px;
   color:var(--text);
-  font-family:var(--mono); font-size:13px;
+  font-family:var(--mono); font-size:15px;
   outline:none;
   transition:border-color .15s;
   width:100%;
@@ -170,21 +170,21 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
 .badge {
   display:inline-flex; align-items:center;
   padding:3px 10px; border-radius:20px;
-  font-size:10px; font-weight:700; letter-spacing:.3px;
+  font-size:12px; font-weight:700; letter-spacing:.3px;
 }
 .badge-blue     { background:rgba(59,123,242,.1); color:var(--blue); border:1px solid rgba(59,123,242,.2); }
 .badge-green    { background:rgba(34,212,122,.1); color:var(--green); border:1px solid rgba(34,212,122,.2); }
 .badge-amber    { background:rgba(245,166,35,.1); color:var(--amber); border:1px solid rgba(245,166,35,.2); }
 .badge-purple   { background:rgba(159,125,255,.1); color:var(--purple); border:1px solid rgba(159,125,255,.2); }
 .badge-teal     { background:rgba(20,184,166,.1); color:var(--teal); border:1px solid rgba(20,184,166,.2); }
-.badge-verified { background:rgba(20,184,166,.12); color:var(--teal); border:1px solid rgba(20,184,166,.3); font-size:9px; padding:2px 8px; }
+.badge-verified { background:rgba(20,184,166,.12); color:var(--teal); border:1px solid rgba(20,184,166,.3); font-size:12px; padding:2px 8px; }
 
 /* ── SPONSORED SECTION ── */
 .sponsored-header {
   display:flex; align-items:center; gap:10px; margin-bottom:14px;
 }
 .sponsored-label {
-  font-size:10px; font-weight:700; color:var(--text3);
+  font-size:12px; font-weight:700; color:var(--text3);
   text-transform:uppercase; letter-spacing:.8px;
   padding:3px 10px; background:var(--bg3);
   border:1px solid var(--border); border-radius:20px;
@@ -204,7 +204,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
   display:inline-flex; align-items:center; gap:6px;
   padding:9px 16px;
   background:var(--teal); color:#04221F;
-  font-family:var(--font); font-size:12px; font-weight:800;
+  font-family:var(--font); font-size:14px; font-weight:800;
   border:none; border-radius:8px; cursor:pointer;
   text-decoration:none; transition:opacity .15s;
 }
@@ -213,7 +213,7 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
   display:inline-flex; align-items:center; gap:6px;
   padding:9px 14px;
   background:transparent; color:var(--text2);
-  font-family:var(--font); font-size:11px; font-weight:700;
+  font-family:var(--font); font-size:13px; font-weight:700;
   border:1px solid var(--border2); border-radius:8px; cursor:pointer;
   text-decoration:none; transition:border-color .15s;
 }
@@ -222,11 +222,11 @@ a:focus-visible, button:focus-visible { outline:2px solid var(--blue); outline-o
 
 /* ── TABLE ── */
 .tbl-wrap { overflow-x:auto; border-radius:10px; border:1px solid var(--border); }
-table { width:100%; border-collapse:collapse; font-size:12px; }
-th { text-align:left; padding:9px 13px; background:var(--bg3); color:var(--text3); font-size:10px; font-weight:700; letter-spacing:.5px; white-space:nowrap; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { text-align:left; padding:9px 13px; background:var(--bg3); color:var(--text3); font-size:12px; font-weight:700; letter-spacing:.5px; white-space:nowrap; }
 td { padding:9px 13px; border-top:1px solid var(--border); color:var(--text2); vertical-align:middle; }
 tr:hover td { background:rgba(59,123,242,.03); }
-.pill { display:inline-flex; align-items:center; padding:2px 8px; border-radius:12px; font-size:10px; font-weight:700; }
+.pill { display:inline-flex; align-items:center; padding:2px 8px; border-radius:12px; font-size:12px; font-weight:700; }
 .pill-g { background:rgba(34,212,122,.1); color:var(--green); border:1px solid rgba(34,212,122,.2); }
 .pill-a { background:rgba(245,166,35,.1); color:var(--amber); border:1px solid rgba(245,166,35,.2); }
 .pill-b { background:rgba(240,84,84,.1); color:var(--red); border:1px solid rgba(240,84,84,.2); }
@@ -246,15 +246,15 @@ tr:hover td { background:rgba(59,123,242,.03); }
   gap:12px;
   margin-bottom:18px;
 }
-.upgrade-banner-title { font-size:13px; font-weight:800; margin-bottom:3px; }
-.upgrade-banner-sub   { font-size:11px; color:var(--text2); }
+.upgrade-banner-title { font-size:15px; font-weight:800; margin-bottom:3px; }
+.upgrade-banner-sub   { font-size:13px; color:var(--text2); }
 
 /* ── DISC / TIP ── */
-.disc { font-size:11px; color:var(--text3); line-height:1.65; margin-top:12px; }
+.disc { font-size:13px; color:var(--text3); line-height:1.65; margin-top:12px; }
 .tip { background:var(--bg3); border:1px solid var(--border2); border-radius:10px; padding:12px 14px; display:flex; gap:12px; margin-top:14px; }
-.tip-ico { font-size:18px; flex-shrink:0; }
-.tip-title { font-size:12px; font-weight:800; margin-bottom:3px; }
-.tip-body  { font-size:11px; color:var(--text2); line-height:1.6; }
+.tip-ico { font-size:24px; flex-shrink:0; }
+.tip-title { font-size:14px; font-weight:800; margin-bottom:3px; }
+.tip-body  { font-size:13px; color:var(--text2); line-height:1.6; }
 
 /* ── TAB SECTIONS ── */
 .tab-section { display:none; }
@@ -269,25 +269,25 @@ tr:hover td { background:rgba(59,123,242,.03); }
   margin-bottom:28px;
   text-align:center;
 }
-.hero-title { font-size:26px; font-weight:800; letter-spacing:-.5px; margin-bottom:8px; }
-.hero-sub   { font-size:14px; color:var(--text2); line-height:1.65; max-width:580px; margin:0 auto 20px; }
+.hero-title { font-size:36px; font-weight:800; letter-spacing:-.5px; margin-bottom:8px; }
+.hero-sub   { font-size:16px; color:var(--text2); line-height:1.65; max-width:580px; margin:0 auto 20px; }
 .hero-tools { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
-.hero-tool  { font-size:11px; padding:5px 13px; background:var(--bg3); border:1px solid var(--border2); border-radius:20px; color:var(--text2); }
+.hero-tool  { font-size:13px; padding:5px 13px; background:var(--bg3); border:1px solid var(--border2); border-radius:20px; color:var(--text2); }
 
 /* ── BAR CHART ── */
 .bar-list { display:flex; flex-direction:column; gap:10px; }
 .bar-row  { display:flex; align-items:center; gap:10px; }
-.bar-lbl  { font-size:11px; color:var(--text2); width:90px; flex-shrink:0; text-align:right; }
+.bar-lbl  { font-size:13px; color:var(--text2); width:90px; flex-shrink:0; text-align:right; }
 .bar-track { flex:1; height:6px; background:var(--bg4); border-radius:3px; overflow:hidden; }
 .bar-fill  { height:100%; border-radius:3px; }
-.bar-rval  { width:64px; font-size:11px; font-family:var(--mono); font-weight:700; text-align:right; flex-shrink:0; }
+.bar-rval  { width:64px; font-size:13px; font-family:var(--mono); font-weight:700; text-align:right; flex-shrink:0; }
 
 /* ── FOOTER ── */
 .site-footer {
   border-top:1px solid var(--border);
   padding:24px;
   text-align:center;
-  font-size:11px;
+  font-size:13px;
   color:var(--text3);
   line-height:1.7;
   margin-top:40px;
@@ -295,24 +295,35 @@ tr:hover td { background:rgba(59,123,242,.03); }
 
 /* Factor directory */
 .fd-search-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.fd-search{flex:1;min-width:220px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px 14px;font-size:14px;color:var(--text);font-family:inherit;outline:none}
+.fd-search{flex:1;min-width:220px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px 14px;font-size:16px;color:var(--text);font-family:inherit;outline:none}
 .fd-search:focus{border-color:var(--green)}
-.fd-filter{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px;color:var(--text);font-family:inherit}
-.fd-meta{font-size:11px;color:var(--text3);margin-bottom:12px}
+.fd-filter{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;color:var(--text);font-family:inherit}
+.fd-meta{font-size:13px;color:var(--text3);margin-bottom:12px}
 .fd-list{display:flex;flex-direction:column;gap:8px}
 .fd-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .fd-card-top{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:space-between}
-.fd-name{font-size:14px;font-weight:700;color:var(--text)}
-.fd-hq{font-size:11px;color:var(--text3);margin-top:2px}
+.fd-name{font-size:16px;font-weight:700;color:var(--text)}
+.fd-hq{font-size:13px;color:var(--text3);margin-top:2px}
 .fd-badges{display:flex;flex-wrap:wrap;gap:6px}
-.fd-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.fd-badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
 .fd-badge-inc{background:rgba(245,166,35,.12);color:var(--amber);border:1px solid rgba(245,166,35,.28)}
 .fd-badge-pass{background:rgba(34,212,122,.12);color:var(--green);border:1px solid rgba(34,212,122,.28)}
 .fd-badge-partner{background:rgba(20,184,166,.12);color:var(--teal);border:1px solid rgba(20,184,166,.28)}
-.fd-link{font-size:12px;color:var(--blue);text-decoration:none}
+.fd-link{font-size:14px;color:var(--blue);text-decoration:none}
 .fd-link:hover{text-decoration:underline}
-.fd-v1{font-size:11px;color:var(--text2);margin-top:8px;line-height:1.55}
-.fd-empty{text-align:center;padding:28px;color:var(--text3);font-size:13px}
+.fd-v1{font-size:13px;color:var(--text2);margin-top:8px;line-height:1.55}
+.fd-empty{text-align:center;padding:28px;color:var(--text3);font-size:15px}
+
+/* ── Text size F3 + one-row rule (2026-12-30) ── */
+.main{max-width:1200px;padding:40px 32px 72px} th{padding:14px 18px} td{padding:16px 18px} .card{padding:28px} .section-head{margin-bottom:28px} .section-sub,.hero-sub{line-height:1.75} .tab-btn{padding-top:16px;padding-bottom:16px} .hero{padding-top:52px;padding-bottom:52px}
+button,.btn-upgrade,.partner-cta,.partner-cta-ghost,.badge,.pill,.free-badge,.hero-tool,.sponsored-label,.header-link,.tab-btn,.fd-link,.logo-sub{white-space:nowrap}
+.site-header,.header-cta,.logo-lockup{flex-wrap:nowrap}
+.hero-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+@media (max-width:1200px){.logo-sub{display:none}}
+@media (max-width:1020px){.free-badge{display:none}}
+@media (max-width:900px){.up-long{display:none} .hero-tools{justify-content:flex-start} .main{padding:32px 20px 60px}}
+@media (max-width:640px){.site-header{padding:12px 14px} .header-cta{gap:14px} .header-link{font-size:14px} .header-cta .hl-home,.header-cta .btn-upgrade{display:none} .tab-nav{padding:0 12px} .hero-title{font-size:30px}}
+@media (max-width:640px){[style*="grid-template-columns:280px 1fr"],[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important} .card{padding:20px} .main{padding:24px 14px 56px}}
 </style>
 </head>
 <body>
@@ -324,11 +335,11 @@ tr:hover td { background:rgba(59,123,242,.03); }
     <div class="logo-sub">Free Factoring Tools</div>
   </div>
   <div class="header-cta">
-    <a href="/" class="header-link">Home</a>
+    <a href="/" class="header-link hl-home">Home</a>
     <a href="/find" class="header-link">Find a Factor</a>
     <a href="/pricing" class="header-link">Pricing</a>
     <span class="free-badge">Free · No Signup</span>
-    <a href="/pricing" class="btn-upgrade">Upgrade to CarrierPlus Full Suite →</a>
+    <a href="/pricing" class="btn-upgrade">Upgrade<span class="up-long"> to CarrierPlus Full Suite</span> →</a>
   </div>
 </header>
 
@@ -370,16 +381,16 @@ tr:hover td { background:rgba(59,123,242,.03); }
     <div style="margin-bottom:24px">
       <div class="sponsored-header">
         <span class="sponsored-label">Sponsored Listings</span>
-        <span style="font-size:11px;color:var(--text3)">CE Verified Partners — paid listings. Rankings in the table below are objective and unaffected by partner status.</span>
+        <span style="font-size:13px;color:var(--text3)">CE Verified Partners — paid listings. Rankings in the table below are objective and unaffected by partner status.</span>
       </div>
       <div class="sponsored-cards" id="sponsored-cards">
-        <div style="text-align:center;padding:20px;color:var(--text3);font-size:12px">Loading partners…</div>
+        <div style="text-align:center;padding:20px;color:var(--text3);font-size:14px">Loading partners…</div>
       </div>
-      <p style="font-size:10px;color:var(--text3);margin-top:6px">CE Verified Partners pay CarrierPlus a referral fee when a carrier applies through this page. This does not affect their ranking in the rate table or All-In Cost Engine below.</p>
+      <p style="font-size:12px;color:var(--text3);margin-top:6px">CE Verified Partners pay CarrierPlus a referral fee when a carrier applies through this page. This does not affect their ranking in the rate table or All-In Cost Engine below.</p>
     </div>
 
     <!-- RATE TABLE -->
-    <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px">Full Market Rate Table — All Companies</div>
+    <div style="font-size:14px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.6px">Full Market Rate Table — All Companies</div>
     <div class="tbl-wrap" style="margin-bottom:18px">
       <table>
         <thead>
@@ -400,7 +411,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>
               <strong style="color:var(--text)">Triumph Business Capital</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
-              <br><span style="font-size:10px;color:var(--text3)">Largest trucking factor in US</span>
+              <br><span style="font-size:12px;color:var(--text3)">Largest trucking factor in US</span>
             </td>
             <td><span class="td-green">1.5–2.5%</span></td>
             <td class="td-mono">97%</td>
@@ -415,7 +426,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>
               <strong style="color:var(--text)">OTR Capital</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
-              <br><span style="font-size:10px;color:var(--text3)">24/7 broker credit checks</span>
+              <br><span style="font-size:12px;color:var(--text3)">24/7 broker credit checks</span>
             </td>
             <td><span class="td-green">1.5–3.0%</span></td>
             <td class="td-mono">95%</td>
@@ -430,7 +441,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>
               <strong style="color:var(--text)">Porter Freight Funding</strong>
               <span class="badge-verified badge" style="margin-left:6px">✓ Verified</span>
-              <br><span style="font-size:10px;color:var(--text3)">Highest advance rate</span>
+              <br><span style="font-size:12px;color:var(--text3)">Highest advance rate</span>
             </td>
             <td><span class="td-green">1.5–2.0%</span></td>
             <td class="td-mono">98%</td>
@@ -442,7 +453,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>⭐⭐⭐⭐⭐</td>
           </tr>
           <tr>
-            <td><strong style="color:var(--text)">RTS Financial</strong><br><span style="font-size:10px;color:var(--text3)">Good for new authorities</span></td>
+            <td><strong style="color:var(--text)">RTS Financial</strong><br><span style="font-size:12px;color:var(--text3)">Good for new authorities</span></td>
             <td class="td-mono">2.0–3.5%</td>
             <td class="td-mono">95%</td>
             <td><span class="pill pill-a">6-mo contract</span></td>
@@ -453,7 +464,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>⭐⭐⭐⭐</td>
           </tr>
           <tr>
-            <td><strong style="color:var(--text)">Thunder Funding</strong><br><span style="font-size:10px;color:var(--text3)">Flexible, no lock-in</span></td>
+            <td><strong style="color:var(--text)">Thunder Funding</strong><br><span style="font-size:12px;color:var(--text3)">Flexible, no lock-in</span></td>
             <td class="td-mono">2.0–3.5%</td>
             <td class="td-mono">97%</td>
             <td><span class="pill pill-g">Flexible</span></td>
@@ -464,7 +475,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
             <td>⭐⭐⭐⭐</td>
           </tr>
           <tr>
-            <td><strong style="color:var(--text)">Riviera Finance</strong><br><span style="font-size:10px;color:var(--text3)">Watch the contract</span></td>
+            <td><strong style="color:var(--text)">Riviera Finance</strong><br><span style="font-size:12px;color:var(--text3)">Watch the contract</span></td>
             <td class="td-mono">2.5–4.0%</td>
             <td class="td-mono">95%</td>
             <td><span class="pill pill-b">12-mo lock-in</span></td>
@@ -550,7 +561,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
     </div>
 
     <div class="card" style="margin-bottom:16px;border-color:rgba(34,212,122,.2)">
-      <div style="font-size:12px;color:var(--text2);line-height:1.65">
+      <div style="font-size:14px;color:var(--text2);line-height:1.65">
         <strong style="color:var(--text)">Rankings are never for sale.</strong>
         CE Verified Partners may pay a referral (CPA) or listing fee for a sponsored card or badge.
         <strong style="color:var(--text)">Partner payments do not change directory order or All-In Cost Engine rank.</strong>
@@ -610,11 +621,11 @@ tr:hover td { background:rgba(59,123,242,.03); }
           <input class="fi" id="fi-fueldraws" type="number" placeholder="8" value="8" min="0" oninput="runAllIn()">
         </div>
       </div>
-      <p style="font-size:11px;color:var(--text3);margin-bottom:4px">Rates shown use industry averages for uncontracted carriers. <a href="/pricing" style="color:var(--blue)">Upgrade to CarrierPlus</a> to model your actual negotiated rate.</p>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:4px">Rates shown use industry averages for uncontracted carriers. <a href="/pricing" style="color:var(--blue)">Upgrade to CarrierPlus</a> to model your actual negotiated rate.</p>
     </div>
 
     <div id="allin-result">
-      <div style="text-align:center;padding:30px;color:var(--text3);font-size:12px">Loading…</div>
+      <div style="text-align:center;padding:30px;color:var(--text3);font-size:14px">Loading…</div>
     </div>
 
     <div class="upgrade-banner">
@@ -656,38 +667,38 @@ tr:hover td { background:rgba(59,123,242,.03); }
                 <input type="range" id="sif-days" min="7" max="90" value="35"
                   oninput="document.getElementById('sif-days-val').textContent=this.value+'d'; runSIF()"
                   style="flex:1;accent-color:var(--teal);height:4px">
-                <span id="sif-days-val" style="font-family:var(--mono);font-size:14px;font-weight:800;color:var(--teal);width:38px;text-align:right;flex-shrink:0">35d</span>
+                <span id="sif-days-val" style="font-family:var(--mono);font-size:16px;font-weight:800;color:var(--teal);width:38px;text-align:right;flex-shrink:0">35d</span>
               </div>
-              <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:2px"><span>7d fast-pay</span><span>90d slow</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-top:2px"><span>7d fast-pay</span><span>90d slow</span></div>
             </div>
 
             <div class="fg">
               <label>Monthly Fixed Obligations ($)</label>
               <input class="fi" id="sif-fixed" type="number" placeholder="14000" value="14000" oninput="runSIF()">
-              <div style="font-size:10px;color:var(--text3);margin-top:2px">Truck note + insurance + lease + ops</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px">Truck note + insurance + lease + ops</div>
             </div>
 
             <div class="fg">
               <label>Cash Reserves ($)</label>
               <input class="fi" id="sif-reserves" type="number" placeholder="8000" value="8000" oninput="runSIF()">
-              <div style="font-size:10px;color:var(--text3);margin-top:2px">Total cash on hand right now</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px">Total cash on hand right now</div>
             </div>
 
             <div class="fg">
               <label>Alt. Capital Rate (APR %)</label>
               <input class="fi" id="sif-altrate" type="number" value="24" step="1" min="0" oninput="runSIF()">
-              <div style="font-size:10px;color:var(--text3);margin-top:2px">Your credit card or line of credit rate</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px">Your credit card or line of credit rate</div>
             </div>
           </div>
         </div>
 
-        <div style="font-size:11px;color:var(--text3);line-height:1.65;padding:10px 13px;background:var(--bg3);border:1px solid var(--border);border-radius:8px">
+        <div style="font-size:13px;color:var(--text3);line-height:1.65;padding:10px 13px;background:var(--bg3);border:1px solid var(--border);border-radius:8px">
           Enter your monthly revenue and factoring rate above. The engine models your specific cash-flow gap, fixed cost coverage, and break-even day.
         </div>
       </div>
 
       <div id="sif-result">
-        <div style="text-align:center;padding:40px 20px;color:var(--text3);font-size:12px">Fill in your numbers on the left to get your factoring decision.</div>
+        <div style="text-align:center;padding:40px 20px;color:var(--text3);font-size:14px">Fill in your numbers on the left to get your factoring decision.</div>
       </div>
     </div>
 
@@ -777,7 +788,7 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
 
       <div id="ni-result">
-        <div style="text-align:center;padding:40px 20px;color:var(--text3);font-size:12px">Fill in your situation on the left to generate your personalised negotiation script.</div>
+        <div style="text-align:center;padding:40px 20px;color:var(--text3);font-size:14px">Fill in your situation on the left to generate your personalised negotiation script.</div>
       </div>
     </div>
   </div>
@@ -797,8 +808,8 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
         <div style="background:var(--bg3);border:1px solid rgba(240,84,84,.25);border-radius:10px;padding:16px">
-          <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:10px">Recourse Factoring</div>
-          <div style="font-size:11px;color:var(--text2);line-height:1.7">
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:10px">Recourse Factoring</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7">
             <div style="margin-bottom:6px"><strong style="color:var(--text)">How it works:</strong> The factor buys your invoice at a discount. If the broker doesn't pay, you have to buy it back (or they deduct it from future reserves).</div>
             <div style="margin-bottom:6px"><strong style="color:var(--text)">Rate range:</strong> 1.5–3.0% (lower than non-recourse)</div>
             <div style="margin-bottom:6px"><strong style="color:var(--text)">Your risk:</strong> Full. If a broker goes under or disputes a load, the loss is yours.</div>
@@ -806,8 +817,8 @@ tr:hover td { background:rgba(59,123,242,.03); }
           </div>
         </div>
         <div style="background:var(--bg3);border:1px solid rgba(34,212,122,.25);border-radius:10px;padding:16px">
-          <div style="font-size:12px;font-weight:800;color:var(--green);margin-bottom:10px">Non-Recourse Factoring</div>
-          <div style="font-size:11px;color:var(--text2);line-height:1.7">
+          <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:10px">Non-Recourse Factoring</div>
+          <div style="font-size:13px;color:var(--text2);line-height:1.7">
             <div style="margin-bottom:6px"><strong style="color:var(--text)">How it works:</strong> The factor buys your invoice AND assumes the credit risk. If a broker can't pay (insolvency, dispute-covered), you keep the advance.</div>
             <div style="margin-bottom:6px"><strong style="color:var(--text)">Rate range:</strong> 1.8–3.5% (slightly higher)</div>
             <div style="margin-bottom:6px"><strong style="color:var(--text)">Your risk:</strong> Minimal for credit failure. You're still responsible for disputes, shortages, or service claims.</div>
@@ -855,21 +866,21 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Rate & Fees</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Rate & Fees</div>
           <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is your full fee schedule — including ACH, credit checks, same-day, and fuel advance fees?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is there a volume discount if I consistently invoice over $X/month?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What triggers a rate review — and can I request one after 6 months?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is there a monthly minimum? What happens on slow months?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is your full fee schedule — including ACH, credit checks, same-day, and fuel advance fees?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is there a volume discount if I consistently invoice over $X/month?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What triggers a rate review — and can I request one after 6 months?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is there a monthly minimum? What happens on slow months?</div>
           </div>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Contract</div>
+          <div style="font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Contract</div>
           <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is the term length? Is there an auto-renewal clause — and what is the cancellation notice window?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is the early termination fee, if any?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is this recourse or non-recourse? What exactly is covered under non-recourse?</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Do you require a blanket lien on all receivables, or only factored invoices?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is the term length? Is there an auto-renewal clause — and what is the cancellation notice window?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">What is the early termination fee, if any?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Is this recourse or non-recourse? What exactly is covered under non-recourse?</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;line-height:1.5">Do you require a blanket lien on all receivables, or only factored invoices?</div>
           </div>
         </div>
       </div>
@@ -883,23 +894,23 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <div style="background:rgba(34,212,122,.04);border:1px solid rgba(34,212,122,.2);border-radius:10px;padding:15px">
-          <div style="font-size:12px;font-weight:800;color:var(--green);margin-bottom:10px">Factor This Invoice When…</div>
+          <div style="font-size:14px;font-weight:800;color:var(--green);margin-bottom:10px">Factor This Invoice When…</div>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>New broker you haven't worked with before (&lt;3 loads)</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Large invoice (&gt;1.5× your average invoice size)</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Broker's stated terms are 35+ days</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Your cash falls below 1 month of fixed costs</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>The advance funds your next load's fuel + expenses</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>New broker you haven't worked with before (&lt;3 loads)</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Large invoice (&gt;1.5× your average invoice size)</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Broker's stated terms are 35+ days</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Your cash falls below 1 month of fixed costs</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>The advance funds your next load's fuel + expenses</div>
           </div>
         </div>
         <div style="background:rgba(240,84,84,.04);border:1px solid rgba(240,84,84,.2);border-radius:10px;padding:15px">
-          <div style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:10px">Self-Collect When…</div>
+          <div style="font-size:14px;font-weight:800;color:var(--red);margin-bottom:10px">Self-Collect When…</div>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Established broker who always pays in under 21 days</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Small invoice where fees eat most of the factoring benefit</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Broker offers QuickPay (same terms as factoring, no fee)</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Your reserves already cover 45+ days of fixed costs</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>You're factoring just out of habit, not cash need</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Established broker who always pays in under 21 days</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Small invoice where fees eat most of the factoring benefit</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Broker offers QuickPay (same terms as factoring, no fee)</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Your reserves already cover 45+ days of fixed costs</div>
+            <div style="font-size:13px;color:var(--text2);display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>You're factoring just out of habit, not cash need</div>
           </div>
         </div>
       </div>
@@ -929,23 +940,23 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px">
         <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-          <div style="font-size:26px;font-weight:800;font-family:var(--mono);color:var(--blue)">O/O</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.5">Owner-operators actively shopping for their first factor or switching from a current one</div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--mono);color:var(--blue)">O/O</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5">Owner-operators actively shopping for their first factor or switching from a current one</div>
         </div>
         <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-          <div style="font-size:26px;font-weight:800;font-family:var(--mono);color:var(--green)">$60k+</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.5">Average monthly volume of CarrierPlus users — mid-to-high tier, not small fry</div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--mono);color:var(--green)">$60k+</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5">Average monthly volume of CarrierPlus users — mid-to-high tier, not small fry</div>
         </div>
         <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-          <div style="font-size:26px;font-weight:800;font-family:var(--mono);color:var(--teal)">Warm</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.5">Leads arrive pre-educated — they've already run the All-In calculator and know their target rate</div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--mono);color:var(--teal)">Warm</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5">Leads arrive pre-educated — they've already run the All-In calculator and know their target rate</div>
         </div>
         <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center">
-          <div style="font-size:26px;font-weight:800;font-family:var(--mono);color:var(--purple)">Data</div>
-          <div style="font-size:11px;color:var(--text2);margin-top:4px;line-height:1.5">Users bring their own volume, freight type, and payment history — your underwriters save time</div>
+          <div style="font-size:36px;font-weight:800;font-family:var(--mono);color:var(--purple)">Data</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px;line-height:1.5">Users bring their own volume, freight type, and payment history — your underwriters save time</div>
         </div>
       </div>
-      <div style="font-size:12px;color:var(--text2);line-height:1.7;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:8px">
+      <div style="font-size:14px;color:var(--text2);line-height:1.7;padding:12px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:8px">
         CarrierPlus is a free tool built for working truckers. Users are not casual browsers — they're making real financial decisions. A carrier who runs the Should I Factor? analysis and clicks Apply has already decided to act.
       </div>
     </div>
@@ -958,27 +969,27 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px">
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Placement</div>
+          <div style="font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Placement</div>
           <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>Sponsored listing above the rate table — clearly labeled, high visibility</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>CE Verified badge in the full rate table and All-In Cost Engine</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>Custom promo offer displayed prominently on your sponsored card</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>"Apply via CarrierPlus" button — tracked referral link on every card</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>Sponsored listing above the rate table — clearly labeled, high visibility</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>CE Verified badge in the full rate table and All-In Cost Engine</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>Custom promo offer displayed prominently on your sponsored card</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--teal);flex-shrink:0;font-weight:800">✓</span>"Apply via CarrierPlus" button — tracked referral link on every card</div>
           </div>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Referral Tracking</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Referral Tracking</div>
           <div style="display:flex;flex-direction:column;gap:7px">
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>UTM-tagged referral links so you know exactly which accounts came from CarrierPlus</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>Monthly click + conversion report shared with your account</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>CPA referral fee model available — pay per funded account, not per click</div>
-            <div style="font-size:12px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>Flat monthly listing fee available as alternative</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>UTM-tagged referral links so you know exactly which accounts came from CarrierPlus</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>Monthly click + conversion report shared with your account</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>CPA referral fee model available — pay per funded account, not per click</div>
+            <div style="font-size:14px;color:var(--text2);display:flex;gap:9px;line-height:1.5"><span style="color:var(--blue);flex-shrink:0;font-weight:800">✓</span>Flat monthly listing fee available as alternative</div>
           </div>
         </div>
       </div>
       <div style="background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:14px 16px">
-        <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px">Ranking Integrity — Non-Negotiable</div>
-        <div style="font-size:12px;color:var(--text3);line-height:1.7">Partner status does not affect your position in the rate table or the All-In Cost Engine. Rankings are computed from fee data only — always objective, always transparent. This is what makes the tool valuable to carriers, which is what makes it valuable to you. We will not change this.</div>
+        <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Ranking Integrity — Non-Negotiable</div>
+        <div style="font-size:14px;color:var(--text3);line-height:1.7">Partner status does not affect your position in the rate table or the All-In Cost Engine. Rankings are computed from fee data only — always objective, always transparent. This is what makes the tool valuable to carriers, which is what makes it valuable to you. We will not change this.</div>
       </div>
     </div>
 
@@ -990,21 +1001,21 @@ tr:hover td { background:rgba(59,123,242,.03); }
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Required</div>
+          <div style="font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Required</div>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Licensed and operating freight factoring company</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Non-recourse option available to carriers (or clear disclosure if recourse-only)</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Published fee schedule — no hidden fees not disclosed upfront</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Verified contact point for CE-referred carriers</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Licensed and operating freight factoring company</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Non-recourse option available to carriers (or clear disclosure if recourse-only)</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Published fee schedule — no hidden fees not disclosed upfront</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">✓</span>Verified contact point for CE-referred carriers</div>
           </div>
         </div>
         <div>
-          <div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Disqualifying</div>
+          <div style="font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Disqualifying</div>
           <div style="display:flex;flex-direction:column;gap:6px">
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Undisclosed fee structures or bait-and-switch rates</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Mandatory blanket liens with no carve-out option</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Active regulatory actions or pattern of carrier complaints</div>
-            <div style="font-size:12px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Refusal to provide verifiable fee schedule for the index</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Undisclosed fee structures or bait-and-switch rates</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Mandatory blanket liens with no carve-out option</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Active regulatory actions or pattern of carrier complaints</div>
+            <div style="font-size:14px;color:var(--text2);padding:8px 12px;background:var(--bg3);border-radius:7px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--red);flex-shrink:0">✗</span>Refusal to provide verifiable fee schedule for the index</div>
           </div>
         </div>
       </div>
@@ -1012,13 +1023,13 @@ tr:hover td { background:rgba(59,123,242,.03); }
 
     <!-- CTA -->
     <div style="background:var(--bg2);border:1.5px solid rgba(20,184,166,.4);border-radius:16px;padding:28px 30px;text-align:center">
-      <div style="font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px">Ready to reach owner-operators who are actively choosing a factor?</div>
-      <div style="font-size:13px;color:var(--text2);max-width:480px;margin:0 auto 20px;line-height:1.65">Send us your fee schedule and we'll run the numbers to confirm your data in the index is accurate. Then we talk terms.</div>
+      <div style="font-size:24px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px">Ready to reach owner-operators who are actively choosing a factor?</div>
+      <div style="font-size:15px;color:var(--text2);max-width:480px;margin:0 auto 20px;line-height:1.65">Send us your fee schedule and we'll run the numbers to confirm your data in the index is accurate. Then we talk terms.</div>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a href="mailto:partners@carrieredge.io?subject=CE Verified Partner Inquiry" class="partner-cta" style="font-size:13px;padding:12px 24px">Contact Us to Apply ↗</a>
-        <a href="mailto:partners@carrieredge.io?subject=CE Index Fee Schedule Request" class="partner-cta-ghost" style="font-size:13px;padding:12px 20px">Request Fee Schedule Template</a>
+        <a href="mailto:partners@carrieredge.io?subject=CE Verified Partner Inquiry" class="partner-cta" style="font-size:15px;padding:12px 24px">Contact Us to Apply ↗</a>
+        <a href="mailto:partners@carrieredge.io?subject=CE Index Fee Schedule Request" class="partner-cta-ghost" style="font-size:15px;padding:12px 20px">Request Fee Schedule Template</a>
       </div>
-      <div style="font-size:11px;color:var(--text3);margin-top:16px">partners@carrieredge.io · Response within 1 business day</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:16px">partners@carrieredge.io · Response within 1 business day</div>
     </div>
   </div>
 
@@ -1123,22 +1134,22 @@ function renderSponsored() {
         <span class="badge-verified badge">✓ CE Verified Partner</span>
       </div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;margin-top:8px">
-        <div style="width:42px;height:42px;border-radius:10px;background:${f.color}22;border:1.5px solid ${f.color}44;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:${f.color};flex-shrink:0">${f.logo}</div>
+        <div style="width:42px;height:42px;border-radius:10px;background:${f.color}22;border:1.5px solid ${f.color}44;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:${f.color};flex-shrink:0">${f.logo}</div>
         <div>
-          <div style="font-size:14px;font-weight:800;line-height:1.2">${f.name}</div>
-          <div style="font-size:11px;color:var(--text3);margin-top:2px">${f.tagline}</div>
+          <div style="font-size:16px;font-weight:800;line-height:1.2">${f.name}</div>
+          <div style="font-size:13px;color:var(--text3);margin-top:2px">${f.tagline}</div>
         </div>
       </div>
       <div style="background:rgba(20,184,166,.06);border:1px solid rgba(20,184,166,.2);border-radius:8px;padding:10px 13px;margin-bottom:13px">
-        <div style="font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">CE Carrier Offer</div>
-        <div style="font-size:12px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
+        <div style="font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">CE Carrier Offer</div>
+        <div style="font-size:14px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">
-        ${f.perks.map(p => `<span style="font-size:10px;padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;color:var(--text2)">${p}</span>`).join('')}
+        ${f.perks.map(p => `<span style="font-size:12px;padding:2px 8px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;color:var(--text2)">${p}</span>`).join('')}
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <a href="${f.referralUrl}" target="_blank" class="partner-cta" onclick="trackClick('${f.id}','sponsored')">Apply via CarrierPlus ↗</a>
-        <span style="font-size:10px;color:var(--text3)">${f.recourseType} · ${f.contractMonths > 0 ? f.contractMonths+'mo contract' : 'No lock-in'}</span>
+        <span style="font-size:12px;color:var(--text3)">${f.recourseType} · ${f.contractMonths > 0 ? f.contractMonths+'mo contract' : 'No lock-in'}</span>
       </div>
     </div>
   `).join('');
@@ -1243,7 +1254,7 @@ function renderFactorDirectory() {
     const partnerBadge = f.cePartner ? '<span class="fd-badge fd-badge-partner">✓ CE Verified Partner</span>' : '';
     const site = f.website
       ? `<a class="fd-link" href="${f.website.replace(/"/g,'')}" target="_blank" rel="noopener noreferrer">Website ↗</a>`
-      : '<span style="font-size:11px;color:var(--text3)">No website on file</span>';
+      : '<span style="font-size:13px;color:var(--text3)">No website on file</span>';
     const hq = f.hq ? `<div class="fd-hq">${escapeHtml(f.hq)}</div>` : '';
     const v1 = f.gradeV1 ? `<div class="fd-v1">${escapeHtml(f.gradeV1)}</div>` : '';
     return `<div class="fd-card">
@@ -1317,81 +1328,81 @@ function runAllIn() {
         ].filter(x => x.val > 0);
 
         return `<div style="background:var(--bg2);border:${isBest?'2px solid rgba(34,212,122,.35)':'1px solid var(--border)'};border-radius:13px;padding:18px 20px;position:relative">
-          ${isBest ? `<div style="position:absolute;top:-11px;left:16px;background:var(--green);color:#000;font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.3px">✓ LOWEST TRUE COST</div>` : ''}
+          ${isBest ? `<div style="position:absolute;top:-11px;left:16px;background:var(--green);color:#000;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.3px">✓ LOWEST TRUE COST</div>` : ''}
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;${isBest?'margin-top:8px':''}">
             <div style="display:flex;align-items:center;gap:10px">
-              <div style="width:36px;height:36px;border-radius:9px;background:${f.color}22;border:1px solid ${f.color}44;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:${f.color};flex-shrink:0">${f.logo}</div>
+              <div style="width:36px;height:36px;border-radius:9px;background:${f.color}22;border:1px solid ${f.color}44;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${f.color};flex-shrink:0">${f.logo}</div>
               <div>
-                <div style="font-size:13px;font-weight:800">${f.name}</div>
+                <div style="font-size:15px;font-weight:800">${f.name}</div>
                 <div style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">
-                  ${f.tier === 'verified' ? `<span style="font-size:9px;padding:1px 7px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);border-radius:10px;color:var(--teal);font-weight:700">✓ CE Verified</span>` : ''}
-                  <span style="font-size:9px;padding:1px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2)">${f.recourseType}</span>
+                  ${f.tier === 'verified' ? `<span style="font-size:12px;padding:1px 7px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3);border-radius:10px;color:var(--teal);font-weight:700">✓ CE Verified</span>` : ''}
+                  <span style="font-size:12px;padding:1px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text2)">${f.recourseType}</span>
                   ${f.contractMonths > 0
-                    ? `<span style="font-size:9px;padding:1px 7px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2);border-radius:10px;color:var(--amber)">${f.contractMonths}mo contract</span>`
-                    : `<span style="font-size:9px;padding:1px 7px;background:rgba(34,212,122,.08);border:1px solid rgba(34,212,122,.18);border-radius:10px;color:var(--green)">No lock-in</span>`}
+                    ? `<span style="font-size:12px;padding:1px 7px;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.2);border-radius:10px;color:var(--amber)">${f.contractMonths}mo contract</span>`
+                    : `<span style="font-size:12px;padding:1px 7px;background:rgba(34,212,122,.08);border:1px solid rgba(34,212,122,.18);border-radius:10px;color:var(--green)">No lock-in</span>`}
                 </div>
               </div>
             </div>
             <div style="text-align:right;flex-shrink:0">
-              <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Rank</div>
-              <div style="font-size:24px;font-weight:800;font-family:var(--mono);color:${rankCol};line-height:1">#${rank}</div>
+              <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px">Rank</div>
+              <div style="font-size:30px;font-weight:800;font-family:var(--mono);color:${rankCol};line-height:1">#${rank}</div>
             </div>
           </div>
 
           <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;background:var(--bg3);border-radius:10px;padding:12px 14px;margin-bottom:14px">
             <div style="text-align:center">
-              <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Headline Rate</div>
-              <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--text2)">${headlineRate.toFixed(2)}%</div>
+              <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Headline Rate</div>
+              <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:var(--text2)">${headlineRate.toFixed(2)}%</div>
             </div>
-            <div style="font-size:20px;color:var(--text3)">→</div>
+            <div style="font-size:24px;color:var(--text3)">→</div>
             <div style="text-align:center">
-              <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">True Cost</div>
-              <div style="font-size:26px;font-weight:800;font-family:var(--mono);color:${ec(effectiveRate)}">${effectiveRate.toFixed(2)}%</div>
-              <div style="font-size:9px;color:${hiddenTotal > 0 ? 'var(--amber)' : 'var(--green)'};margin-top:2px">+$${Math.round(hiddenTotal).toLocaleString()}/mo in fees</div>
+              <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">True Cost</div>
+              <div style="font-size:36px;font-weight:800;font-family:var(--mono);color:${ec(effectiveRate)}">${effectiveRate.toFixed(2)}%</div>
+              <div style="font-size:12px;color:${hiddenTotal > 0 ? 'var(--amber)' : 'var(--green)'};margin-top:2px">+$${Math.round(hiddenTotal).toLocaleString()}/mo in fees</div>
             </div>
           </div>
 
           <div style="margin-bottom:12px">
-            <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Monthly Cost Breakdown — <strong style="color:${ec(effectiveRate)}">$${Math.round(allInTotal).toLocaleString()}/mo total</strong></div>
+            <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px">Monthly Cost Breakdown — <strong style="color:${ec(effectiveRate)}">$${Math.round(allInTotal).toLocaleString()}/mo total</strong></div>
             <div style="display:flex;flex-direction:column;gap:5px">
               ${bdown.map(x => `
                 <div style="display:flex;align-items:center;gap:8px">
-                  <div style="width:90px;font-size:10px;color:var(--text2);flex-shrink:0;text-align:right">${x.label}</div>
+                  <div style="width:90px;font-size:12px;color:var(--text2);flex-shrink:0;text-align:right">${x.label}</div>
                   <div style="flex:1;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden">
                     <div style="height:100%;width:${bw(x.val)}%;background:${x.col};border-radius:3px"></div>
                   </div>
-                  <div style="width:54px;font-size:10px;font-family:var(--mono);color:var(--text);text-align:right;flex-shrink:0">$${Math.round(x.val).toLocaleString()}</div>
+                  <div style="width:54px;font-size:12px;font-family:var(--mono);color:var(--text);text-align:right;flex-shrink:0">$${Math.round(x.val).toLocaleString()}</div>
                 </div>`).join('')}
             </div>
           </div>
 
-          ${vsBot > 0 ? `<div style="font-size:11px;color:var(--red);background:rgba(240,84,84,.06);border:1px solid rgba(240,84,84,.15);border-radius:7px;padding:7px 11px;margin-bottom:10px">+$${Math.round(vsBot).toLocaleString()}/mo more than #1 · <strong>$${Math.round(vsBot*12).toLocaleString()}/yr extra</strong></div>` : ''}
+          ${vsBot > 0 ? `<div style="font-size:13px;color:var(--red);background:rgba(240,84,84,.06);border:1px solid rgba(240,84,84,.15);border-radius:7px;padding:7px 11px;margin-bottom:10px">+$${Math.round(vsBot).toLocaleString()}/mo more than #1 · <strong>$${Math.round(vsBot*12).toLocaleString()}/yr extra</strong></div>` : ''}
 
           <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:12px">
             ${f.redFlags.length > 0
-              ? `<div style="font-size:9px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">⚠ Contract Watch-Outs</div>
-                 ${f.redFlags.map(r => `<div style="font-size:11px;color:var(--text2);margin-bottom:3px;display:flex;gap:7px"><span style="color:var(--red);flex-shrink:0">•</span><span>${r}</span></div>`).join('')}`
-              : `<div style="font-size:11px;color:var(--green)">✓ No major contract red flags</div>`}
+              ? `<div style="font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">⚠ Contract Watch-Outs</div>
+                 ${f.redFlags.map(r => `<div style="font-size:13px;color:var(--text2);margin-bottom:3px;display:flex;gap:7px"><span style="color:var(--red);flex-shrink:0">•</span><span>${r}</span></div>`).join('')}`
+              : `<div style="font-size:13px;color:var(--green)">✓ No major contract red flags</div>`}
           </div>
 
           ${f.tier === 'verified' ? `
           <div style="background:rgba(20,184,166,.05);border:1px solid rgba(20,184,166,.2);border-radius:8px;padding:9px 12px;margin-bottom:11px">
-            <div style="font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">✓ CE Carrier Offer</div>
-            <div style="font-size:11px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
+            <div style="font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">✓ CE Carrier Offer</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.5">${f.promoOffer}</div>
           </div>
           <div style="display:flex;gap:8px">
             <a href="${f.referralUrl}" target="_blank" class="partner-cta" style="flex:1;justify-content:center" onclick="trackClick('${f.id}','allin')">Apply via CarrierPlus ↗</a>
           </div>` : `
           <div style="display:flex;gap:8px">
-            <span style="font-size:11px;color:var(--text3);align-self:center">Not a CE Partner — </span>
-            <a href="?tab=partners" onclick="switchTabById('partners');return false;" style="font-size:11px;color:var(--blue)">apply to join the index</a>
+            <span style="font-size:13px;color:var(--text3);align-self:center">Not a CE Partner — </span>
+            <a href="?tab=partners" onclick="switchTabById('partners');return false;" style="font-size:13px;color:var(--blue)">apply to join the index</a>
           </div>`}
         </div>`;
       }).join('')}
     </div>
 
     <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden">
-      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px">All-In Summary — sorted by true monthly cost</div>
+      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px">All-In Summary — sorted by true monthly cost</div>
       <div style="overflow-x:auto">
         <table>
           <thead><tr>
@@ -1418,7 +1429,7 @@ function runAllIn() {
         </table>
       </div>
     </div>
-    <p style="font-size:11px;color:var(--text3);margin-top:12px;line-height:1.6">⚠ Fee data based on published rates and industry averages for 2026. CE partner rates (Triumph, OTR, Porter) shown at/near your entered rate. Actual fees may vary — always request a full fee schedule before signing.</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:12px;line-height:1.6">⚠ Fee data based on published rates and industry averages for 2026. CE partner rates (Triumph, OTR, Porter) shown at/near your entered rate. Actual fees may vary — always request a full fee schedule before signing.</p>
   `;
 }
 
@@ -1506,53 +1517,53 @@ function runSIF() {
     const d = v < 0;
     const w = v >= 0 && v < fixedCosts * 0.5;
     const c = d ? 'var(--red)' : w ? 'var(--amber)' : 'var(--green)';
-    return `<span style="font-family:var(--mono);font-weight:800;color:${c}">${d?'-$':'$'}${Math.abs(Math.round(v)).toLocaleString()}</span>${d?' <span style="font-size:9px;color:var(--red)">⚠</span>':w?' <span style="font-size:9px;color:var(--amber)">●</span>':''}`;
+    return `<span style="font-family:var(--mono);font-weight:800;color:${c}">${d?'-$':'$'}${Math.abs(Math.round(v)).toLocaleString()}</span>${d?' <span style="font-size:12px;color:var(--red)">⚠</span>':w?' <span style="font-size:12px;color:var(--amber)">●</span>':''}`;
   };
 
   result.innerHTML = `
     <div style="background:${vBg};border:1px solid ${vBorder};border-radius:12px;padding:18px 20px;margin-bottom:18px">
       <div style="display:flex;align-items:flex-start;gap:14px">
-        <div style="font-size:28px;line-height:1;flex-shrink:0;margin-top:2px">${vIcon}</div>
+        <div style="font-size:40px;line-height:1;flex-shrink:0;margin-top:2px">${vIcon}</div>
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
-            <div style="font-size:16px;font-weight:800;color:${vColor}">${vTitle}</div>
-            <span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;${vBadge}">Verdict</span>
+            <div style="font-size:17px;font-weight:800;color:${vColor}">${vTitle}</div>
+            <span style="font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;${vBadge}">Verdict</span>
           </div>
-          <div style="font-size:12px;color:var(--text2);line-height:1.7">${vBody}</div>
+          <div style="font-size:14px;color:var(--text2);line-height:1.7">${vBody}</div>
         </div>
       </div>
     </div>
 
     <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden">
-      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px">Key Numbers</div>
+      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px">Key Numbers</div>
       <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:0">
         <div style="padding:12px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
-          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Factoring Cost/Mo</div>
-          <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--amber)">$${Math.round(bestCost).toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text3);margin-top:2px">$${Math.round(annualFactor).toLocaleString()}/yr</div>
+          <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Factoring Cost/Mo</div>
+          <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:var(--amber)">$${Math.round(bestCost).toLocaleString()}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">$${Math.round(annualFactor).toLocaleString()}/yr</div>
         </div>
         <div style="padding:12px 14px;border-bottom:1px solid var(--border)">
-          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Alt. Capital Cost/Mo</div>
-          <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:var(--text2)">$${Math.round(altMonthlyCost).toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text3);margin-top:2px">bridging ${gapDays}d gap at ${altApr}% APR</div>
+          <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Alt. Capital Cost/Mo</div>
+          <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:var(--text2)">$${Math.round(altMonthlyCost).toLocaleString()}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">bridging ${gapDays}d gap at ${altApr}% APR</div>
         </div>
         <div style="padding:12px 14px;border-right:1px solid var(--border)">
-          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Reserve Coverage</div>
-          <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:${coverageDays < gapDays ? 'var(--red)' : 'var(--green)'}">${Math.round(Math.min(coverageDays, 999))}d</div>
-          <div style="font-size:10px;color:var(--text3);margin-top:2px">cash gap is ${gapDays}d</div>
+          <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">Reserve Coverage</div>
+          <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:${coverageDays < gapDays ? 'var(--red)' : 'var(--green)'}">${Math.round(Math.min(coverageDays, 999))}d</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">cash gap is ${gapDays}d</div>
         </div>
         <div style="padding:12px 14px">
-          <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">${annualSaving >= 0 ? 'Annual Savings vs Alt.' : 'Annual Cost vs Alt.'}</div>
-          <div style="font-size:22px;font-weight:800;font-family:var(--mono);color:${annualSaving >= 0 ? 'var(--green)' : 'var(--red)'}">$${Math.abs(Math.round(annualSaving)).toLocaleString()}</div>
-          <div style="font-size:10px;color:var(--text3);margin-top:2px">factoring vs ${altApr}% credit line</div>
+          <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">${annualSaving >= 0 ? 'Annual Savings vs Alt.' : 'Annual Cost vs Alt.'}</div>
+          <div style="font-size:28px;font-weight:800;font-family:var(--mono);color:${annualSaving >= 0 ? 'var(--green)' : 'var(--red)'}">$${Math.abs(Math.round(annualSaving)).toLocaleString()}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:2px">factoring vs ${altApr}% credit line</div>
         </div>
       </div>
     </div>
 
     <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden">
-      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px">Cash Flow Timeline</div>
+      <div style="padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.7px">Cash Flow Timeline</div>
       <div style="overflow-x:auto">
-        <table style="width:100%;border-collapse:collapse;font-size:11px">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
           <thead><tr>
             <th>Milestone</th><th>Event</th>
             <th style="text-align:right;color:var(--red)">Without Factoring</th>
@@ -1652,44 +1663,44 @@ function runNI() {
   result.innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px">
       <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px 14px;text-align:center">
-        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Current Rate</div>
-        <div style="font-size:24px;font-weight:800;font-family:var(--mono);color:var(--red)">${rate}%</div>
-        <div style="font-size:10px;color:var(--text3);margin-top:2px">$${Math.round(currentCost).toLocaleString()}/mo</div>
+        <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Current Rate</div>
+        <div style="font-size:30px;font-weight:800;font-family:var(--mono);color:var(--red)">${rate}%</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">$${Math.round(currentCost).toLocaleString()}/mo</div>
       </div>
       <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px 14px;text-align:center">
-        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Target Rate</div>
-        <div style="font-size:24px;font-weight:800;font-family:var(--mono);color:var(--green)">${targetRate.toFixed(2)}%</div>
-        <div style="font-size:10px;color:var(--text3);margin-top:2px">$${Math.round(targetCost).toLocaleString()}/mo</div>
+        <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Target Rate</div>
+        <div style="font-size:30px;font-weight:800;font-family:var(--mono);color:var(--green)">${targetRate.toFixed(2)}%</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">$${Math.round(targetCost).toLocaleString()}/mo</div>
       </div>
       <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px 14px;text-align:center">
-        <div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Annual Savings</div>
-        <div style="font-size:24px;font-weight:800;font-family:var(--mono);color:var(--green)">$${Math.round(annualSaving).toLocaleString()}</div>
-        <div style="font-size:10px;color:var(--text3);margin-top:2px">if you close this</div>
+        <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px">Annual Savings</div>
+        <div style="font-size:30px;font-weight:800;font-family:var(--mono);color:var(--green)">$${Math.round(annualSaving).toLocaleString()}</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:2px">if you close this</div>
       </div>
     </div>
 
     <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-        <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">Your Negotiating Power</div>
+        <div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">Your Negotiating Power</div>
         <div style="display:flex;align-items:center;gap:8px">
           <div style="width:60px;height:5px;background:var(--bg4);border-radius:3px;overflow:hidden">
             <div style="height:100%;width:${powerScore}%;background:${powerColor};border-radius:3px"></div>
           </div>
-          <span style="font-size:11px;font-weight:700;color:${powerColor}">${powerLabel} (${powerScore}/100)</span>
+          <span style="font-size:13px;font-weight:700;color:${powerColor}">${powerLabel} (${powerScore}/100)</span>
         </div>
       </div>
       ${leveragePool.length > 0 ? `
-        <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Your Leverage Points</div>
-        ${leveragePool.map(l => `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">●</span><span>${l}</span></div>`).join('')}
+        <div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Your Leverage Points</div>
+        ${leveragePool.map(l => `<div style="font-size:13px;color:var(--text2);margin-bottom:6px;display:flex;gap:8px;line-height:1.5"><span style="color:var(--green);flex-shrink:0">●</span><span>${l}</span></div>`).join('')}
       ` : ''}
     </div>
 
     <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:10px;overflow:hidden">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--bg3)">
-        <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">Your ${method === 'phone' ? 'Phone' : 'Email'} Script</div>
-        <button onclick="copyScript()" style="font-size:10px;font-weight:700;padding:3px 10px;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;color:var(--text2);cursor:pointer;font-family:var(--font)">Copy</button>
+        <div style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px">Your ${method === 'phone' ? 'Phone' : 'Email'} Script</div>
+        <button onclick="copyScript()" style="font-size:12px;font-weight:700;padding:3px 10px;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;color:var(--text2);cursor:pointer;font-family:var(--font)">Copy</button>
       </div>
-      <pre id="script-text" style="padding:16px;font-family:var(--mono);font-size:11px;color:var(--text2);line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:0;background:transparent">${scriptText}</pre>
+      <pre id="script-text" style="padding:16px;font-family:var(--mono);font-size:13px;color:var(--text2);line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:0;background:transparent">${scriptText}</pre>
     </div>
     <p class="disc" style="margin-top:10px">The target rate is based on market data for your volume tier. Factors may counter — anything within 0.25% of target is a win. Be willing to walk.</p>
   `;
