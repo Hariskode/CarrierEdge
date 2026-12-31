@@ -1093,6 +1093,7 @@ function normPath(p) {
   if (p === '/factoring' || p === '/factoring-index.html') return '/factoring';
   if (p === '/app' || p === '/app.html') return '/app';
   if (p === '/early' || p === '/early.html') return '/early';
+  if (p === '/find' || p === '/find.html') return '/find';
   if (['/login', '/activate', '/set-password'].includes(p)) return p;
   if (/^\/legal\/[a-z-]+(\.html)?$/.test(p)) return p.replace(/\.html$/, '');
   return 'other';

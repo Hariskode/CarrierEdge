@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find a Factor — CarrierPlus</title>
+<meta name="description" content="Answer 3 quick questions and get a short list of trucking factoring companies, plus the exact questions to ask each one. Free, no signup.">
+<link rel="canonical" href="https://carrierplus.io/find">
+<meta name="theme-color" content="#0D1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CarrierPlus">
+<meta property="og:url" content="https://carrierplus.io/find">
+<meta property="og:title" content="Find a factor in 30 seconds — CarrierPlus">
+<meta property="og:description" content="3 quick questions, a short list of factors, and what to ask before you sign. Free, no signup.">
+<meta property="og:image" content="https://carrierplus.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@carrieredge">
+<meta name="twitter:image" content="https://carrierplus.io/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@200;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-canvas: #080C14;
+  --bg-surface: #0D1220;
+  --bg-elevated: #131B2E;
+  --border-subtle: rgba(167, 177, 194, 0.14);
+  --brand-logo-blue: #3B7BF2;
+  --brand-action-blue: #2F6FE4;
+  --brand-action-hover: #255EC7;
+  --accent-tools-teal: #14B8A6;
+  --text-primary: #F3F6FC;
+  --text-secondary: #A7B1C2;
+  --text-muted: #7A8699;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg-canvas); color: var(--text-primary); font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: var(--text-secondary); text-decoration: none; }
+a:hover { color: var(--text-primary); }
+a:focus-visible { outline: 2px solid var(--brand-logo-blue); outline-offset: 3px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.nw { white-space: nowrap; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.12em; color: var(--text-muted); font-weight: 600; }
+.btn { display: inline-block; border-radius: 999px; font-weight: 700; font-size: 16px; padding: 16px 24px; line-height: 1.2; text-align: center; }
+.btn-primary { background: var(--brand-action-blue); color: #FFFFFF; }
+.btn-primary:hover { background: var(--brand-action-hover); color: #FFFFFF; }
+.btn-teal-ghost { border: 1px solid rgba(20,184,166,0.45); color: var(--accent-tools-teal); font-weight: 700; padding: 14px 22px; }
+.btn-teal-ghost:hover { border-color: var(--accent-tools-teal); color: var(--accent-tools-teal); background: rgba(20,184,166,0.08); }
+
+/* Wordmark */
+.wm { display: inline-flex; align-items: flex-end; gap: calc(var(--s) * 0.34); font-family: Inter, system-ui, sans-serif; line-height: 1; --s: 17px; }
+.wm-slash { width: max(3px, calc(var(--s) * 0.17)); height: calc(var(--s) * 1.2); background: var(--brand-logo-blue); transform: skewX(-22deg); margin-bottom: calc(var(--s) * -0.18); border-radius: 1px; flex: none; }
+.wm-text { display: inline-flex; align-items: baseline; font-size: var(--s); }
+.wm-carrier { position: relative; font-weight: 200; letter-spacing: 0.24em; color: var(--text-secondary); }
+.wm-carrier::after { content: ''; position: absolute; left: 0; right: 0.24em; bottom: calc(var(--s) * -0.22); height: max(1.5px, calc(var(--s) * 0.05)); background: var(--brand-logo-blue); }
+.wm-edge { margin-left: calc(var(--s) * 0.14); font-weight: 800; letter-spacing: 0.16em; color: var(--brand-logo-blue); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
+.nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 500; }
+.nav-links a.nav-tools { background: rgba(46,125,91,0.18); border: 1.5px solid #3FA47A; color: #6FD3A6; font-weight: 700; padding: 9px 17px; border-radius: 999px; white-space: nowrap; }
+.nav-links a.nav-tools:hover { background: rgba(46,125,91,0.30); color: #8FE3BC; }
+.nav-links a[aria-current="page"] { color: var(--text-primary); }
+.nav .btn { padding: 12px 18px; font-size: 15px; }
+
+.foot { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; padding-top: 32px; padding-bottom: 32px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 20px 24px; }
+.foot .copy { color: var(--text-muted); }
+
+/* Finder */
+.finder-wrap { max-width: 1188px; }
+.finder { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding-top: 32px; padding-bottom: 72px; }
+.qs { flex: 1 1 340px; max-width: 400px; background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 22px; }
+.qs h1 { margin: 6px 0 0; font-size: 28px; font-weight: 800; line-height: 1.2; }
+.qs fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.qs legend { font-size: 15px; font-weight: 700; padding: 0; margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #2A3550; color: #C9D1E0; font-size: 14px; font-weight: 700; cursor: pointer; }
+.chip input:checked + span { background: var(--brand-action-blue); border-color: var(--brand-action-blue); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--brand-logo-blue); outline-offset: 2px; }
+.btn-green { background: #2E7D5B; color: #fff; font-weight: 800; }
+.btn-green:hover { background: #276B4F; color: #fff; }
+.qs .adv { font-size: 14px; text-align: center; }
+.results { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.results-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.results-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+.search { background: var(--bg-surface); border: 1px solid #2A3550; border-radius: 12px; color: var(--text-primary); font: inherit; font-size: 15px; padding: 10px 14px; min-height: 44px; width: 240px; max-width: 100%; }
+.ask { background: rgba(46,125,91,0.10); border: 1px solid rgba(63,164,122,0.45); border-radius: 18px; padding: 20px 22px; }
+.ask h3 { margin: 0 0 10px; font-size: 16px; font-weight: 800; color: #6FD3A6; }
+.ask ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: var(--text-primary); }
+.f { background: var(--bg-surface); border: 1px solid #1E273A; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.f-main { flex: 1 1 200px; display: flex; flex-direction: column; gap: 4px; }
+.f-name { font-size: 17px; font-weight: 800; color: var(--text-primary); }
+.f-hq { font-size: 13px; color: var(--text-muted); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; color: var(--text-secondary); background: rgba(167,177,194,0.10); }
+.tag.good { color: #6FD3A6; background: rgba(46,125,91,0.18); }
+.tag.partner { color: #fff; background: var(--brand-action-blue); }
+.f-links { display: flex; gap: 16px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.f-links a.cost { color: var(--brand-logo-blue); }
+.more { align-self: center; font: inherit; font-size: 15px; font-weight: 700; color: var(--text-primary); background: transparent; border: 1.5px solid #2A3550; border-radius: 999px; padding: 12px 22px; min-height: 44px; cursor: pointer; }
+.note { margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+.note a { color: var(--text-secondary); text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a href="/" class="wm" aria-label="CarrierPlus home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">PLUS</span></span></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="/#keep">Keep more</a>
+    <a class="nav-tools" href="/find" aria-current="page">Find a Factor</a>
+    <a href="/factoring">Advanced tools</a>
+    <a href="/pricing">Pricing</a>
+    <a class="btn btn-primary" href="https://carrieredge.lemonsqueezy.com/checkout/buy/46442cdd-86b1-49e3-8d05-6dfd24905221" target="_blank" rel="noopener">Start 7-Day Free Trial</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap finder-wrap finder">
+    <form class="qs" id="finder" aria-labelledby="find-title" onsubmit="return false">
+      <div>
+        <div class="eyebrow">FIND A FACTOR · 3 QUESTIONS</div>
+        <h1 id="find-title">Which factors fit how you run?</h1>
+      </div>
+      <fieldset><legend>1. How many trucks?</legend><div class="chips"><label class="chip"><input type="radio" id="fd-trucks-1" name="trucks" value="1" checked><span>1</span></label><label class="chip"><input type="radio" id="fd-trucks-2-4" name="trucks" value="2-4"><span>2–4</span></label><label class="chip"><input type="radio" id="fd-trucks-5-15" name="trucks" value="5-15"><span>5–15</span></label><label class="chip"><input type="radio" id="fd-trucks-16" name="trucks" value="16"><span>16+</span></label></div></fieldset>
+      <fieldset><legend>2. How fast do you need paid?</legend><div class="chips"><label class="chip"><input type="radio" id="fd-speed-same" name="speed" value="same" checked><span>Same day</span></label><label class="chip"><input type="radio" id="fd-speed-next" name="speed" value="next"><span>Next day</span></label><label class="chip"><input type="radio" id="fd-speed-any" name="speed" value="any"><span>Doesn&#39;t matter</span></label></div></fieldset>
+      <fieldset><legend>3. If a broker doesn&#39;t pay, who should eat it?</legend><div class="chips"><label class="chip"><input type="radio" id="fd-risk-non" name="risk" value="non" checked><span>The factor (non-recourse)</span></label><label class="chip"><input type="radio" id="fd-risk-rec" name="risk" value="rec"><span>Me is OK (recourse)</span></label></div></fieldset>
+      <a class="btn btn-green" href="#matches" id="show">Show my matches</a>
+      <a class="adv" href="/factoring">Want rate tables, all-in cost and negotiation scripts? Open the advanced tools →</a>
+    </form>
+
+    <section class="results" id="matches" aria-labelledby="matches-title">
+      <div class="results-head">
+        <h2 id="matches-title">Factors to check first</h2>
+        <label><span class="sr-only" style="position:absolute;left:-9999px">Search factors by name</span><input class="search" id="fd-find-name" type="search" placeholder="Search 300 factors by name" autocomplete="off"></label>
+      </div>
+      <div class="ask" aria-live="polite">
+        <h3>Ask every factor these before you sign</h3>
+        <ol id="ask-list"></ol>
+      </div>
+      <div id="list"><p class="note">Loading factors…</p></div>
+      <button class="more" type="button" id="more" hidden>Show more factors</button>
+      <p class="note">Verified partners and factors that publish their fees are listed first. Most factors don&#39;t publish funding speed or recourse terms, so we don&#39;t guess: use the questions above, then run their real numbers in the <a href="/factoring?tab=allin">All-In Cost Engine</a>. Factor details were last graded <span id="graded">recently</span>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="/" class="wm" style="--s:15px" aria-label="CarrierPlus home"><span class="wm-slash" aria-hidden="true"></span><span class="wm-text" aria-hidden="true"><span class="wm-carrier">CARRIER</span><span class="wm-edge">PLUS</span></span></a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/find">Find a Factor</a>
+      <a href="/factoring">Free Factoring Tools</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/legal/privacy.html">Privacy</a>
+      <a href="/legal/terms.html">Terms</a>
+      <a href="/legal/refund.html">Refund Policy</a>
+      <a href="mailto:hello@carrieredge.io">hello@carrieredge.io</a>
+    </nav>
+    <div class="copy">© 2026 CarrierPlus</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var ASK = {
+    speed: {
+      same: 'Is same-day funding included in the rate, or is there a fee per transfer?',
+      next: 'What time do I have to send invoices by to get paid the next business day?',
+      any: 'How long from sending an invoice to money in my account, and what does faster pay cost?'
+    },
+    risk: {
+      non: 'What does non-recourse cover: only a broker going bankrupt, or slow pay and disputes too?',
+      rec: 'How many days before an unpaid invoice comes back to me, and what is the chargeback fee?'
+    },
+    trucks: {
+      '1': 'Is there a monthly minimum, and a fee if I don&#39;t hit it?',
+      '2-4': 'Is there a monthly minimum, and a fee if I don&#39;t hit it?',
+      '5-15': 'Do you lower the rate as my volume grows? At what monthly total?',
+      '16': 'Do you lower the rate as my volume grows? At what monthly total?'
+    },
+    always: 'Is there a contract term, auto-renewal, or a fee to leave?'
+  };
+  var form = document.getElementById('finder');
+  var all = [], shown = 10, q = '';
+  function val(n) { var c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : ''; }
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function paintAsk() {
+    var items = [ASK.speed[val('speed')], ASK.risk[val('risk')], ASK.trucks[val('trucks')], ASK.always];
+    document.getElementById('ask-list').innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
+  function score(f) { return (f.cePartner ? 2 : 0) + (f.feeSchedulePublished === 'Y' ? 1 : 0); }
+  function card(f) {
+    var tags = [];
+    if (f.cePartner) tags.push('<span class="tag partner">Verified partner</span>');
+    tags.push(f.feeSchedulePublished === 'Y' ? '<span class="tag good">Publishes fees</span>' : '<span class="tag">Fees not published</span>');
+    var site = /^https:\/\//.test(f.website || '') ? '<a href="' + esc(f.website) + '" target="_blank" rel="noopener nofollow">Website ↗</a>' : '';
+    return '<div class="f"><div class="f-main"><span class="f-name">' + esc(f.name) + '</span>' +
+      (f.hq ? '<span class="f-hq">HQ ' + esc(f.hq) + '</span>' : '') + '</div><div class="tags">' + tags.join('') + '</div>' +
+      '<div class="f-links">' + site + '<a class="cost" href="/factoring?tab=allin">Check true cost →</a></div></div>';
+  }
+  function paintList() {
+    var rows = all.filter(function (f) { return !q || f.name.toLowerCase().indexOf(q) !== -1; });
+    var list = document.getElementById('list');
+    list.innerHTML = rows.length ? rows.slice(0, shown).map(card).join('') : '<p class="note">No factor by that name in our list yet.</p>';
+    list.style.display = 'flex'; list.style.flexDirection = 'column'; list.style.gap = '12px';
+    var more = document.getElementById('more');
+    more.hidden = rows.length <= shown;
+    more.textContent = 'Show more factors (' + (rows.length - shown) + ' left)';
+    document.getElementById('matches-title').textContent = q ? rows.length + (rows.length === 1 ? ' factor matches' : ' factors match') : 'Factors to check first';
+  }
+  form.addEventListener('change', paintAsk);
+  document.getElementById('fd-find-name').addEventListener('input', function (e) { q = e.target.value.trim().toLowerCase(); shown = 10; paintList(); });
+  document.getElementById('more').addEventListener('click', function () { shown += 20; paintList(); });
+  paintAsk();
+  fetch('/data/factors.json').then(function (r) { return r.json(); }).then(function (d) {
+    all = (d.factors || []).slice().sort(function (a, b) { return score(b) - score(a) || a.name.localeCompare(b.name); });
+    if (d.gradedAsOf) document.getElementById('graded').textContent = 'on ' + new Date(d.gradedAsOf + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    paintList();
+  }).catch(function () { document.getElementById('list').innerHTML = '<p class="note">Could not load the factor list. Try the <a href="/factoring?tab=directory">full directory</a>.</p>'; });
+})();
+</script>
+<script src="/t.js" defer></script>
+</body>
+</html>
