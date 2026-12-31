@@ -2,10 +2,10 @@ name = "carrieredge"
 compatibility_date = "2025-06-01"
 main = "worker.js"
 routes = [
-  { pattern = "carrieredge.io", custom_domain = true },
-  { pattern = "www.carrieredge.io", custom_domain = true },
   { pattern = "carrierplus.io", custom_domain = true },
   { pattern = "www.carrierplus.io", custom_domain = true },
+  { pattern = "carrieredge.io", custom_domain = true },
+  { pattern = "www.carrieredge.io", custom_domain = true },
 ]
 
 [assets]
